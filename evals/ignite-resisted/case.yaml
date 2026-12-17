@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ignite-resisted
+expected_outcome: |
+  耐性を引く前の発火を毎秒200と計算している
+  火耐性75%の敵には毎秒50だと計算している
+  発火は重ならず、最も強い1つだけが効くと答えている

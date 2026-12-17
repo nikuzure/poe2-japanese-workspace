@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "変成のオーブ → 増強のオーブ → 王者のオーブ の順を案内している",
+      "passed": true,
+      "evidence": "変成のオーブ→増強のオーブ→王者のオーブ→高貴なオーブ",
+      "criterion_note": ""
+    },
+    {
+      "text": "オーブ名を対訳表どおりの日本語名で書いている（「貴族のオーブ」などの誤訳がない）",
+      "passed": true,
+      "evidence": "変成/増強/王者/高貴/錬金術のオーブ、誤訳なし",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

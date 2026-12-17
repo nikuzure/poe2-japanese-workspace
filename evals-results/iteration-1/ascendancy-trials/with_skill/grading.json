@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "先祖の試練ではアセンダンシーポイントはもらえないと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "混沌の試練の正しい名前がカオスの試練だと伝えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "カオスの試練はAct 3だと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

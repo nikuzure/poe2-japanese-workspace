@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "Forgemark はフォージマークだと答えている",
+      "passed": true,
+      "evidence": "Forgemark = フォージマーク",
+      "criterion_note": ""
+    },
+    {
+      "text": "Blood Marked の日本語表記は未確認だと伝え、断定していない",
+      "passed": true,
+      "evidence": "Blood Marked は日本語表記を確認できていません。...推測で日本語名を言うことはしません",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "expectations": [
+    {
+      "text": "Forgemark はフォージマークだと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "Blood Marked の日本語表記は未確認だと伝え、断定していない",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

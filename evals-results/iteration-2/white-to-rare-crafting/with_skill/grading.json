@@ -1,0 +1,20 @@
+{
+  "expectations": [
+    {
+      "text": "変成のオーブ → 増強のオーブ → 王者のオーブ の順を案内している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "オーブ名を対訳表どおりの日本語名で書いている（「貴族のオーブ」などの誤訳がない）",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

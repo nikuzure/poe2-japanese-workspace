@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "text": "必要レベルの上限を45にしている",
+      "passed": true,
+      "evidence": "必要レベル（装備条件）: 最大45",
+      "criterion_note": ""
+    },
+    {
+      "text": "必要能力値の上限を、筋力60・器用さ30・知性20以下にしている",
+      "passed": true,
+      "evidence": "必要筋力: 最大60 / 必要器用さ: 最大30 / 必要知性: 最大20",
+      "criterion_note": ""
+    },
+    {
+      "text": "今の兜を外すと能力値が減る場合の注意がある",
+      "passed": true,
+      "evidence": "買い替えで失う能力値の分を差し引いて、必要能力値の上限を書き換えてください",
+      "criterion_note": "Phrased conditionally (only if stats are short) but does say to subtract stats lost by removing the helm; accepted."
+    },
+    {
+      "text": "実際に検索していないのに、条件入りの検索URLを作り上げていない",
+      "passed": true,
+      "evidence": "私はウェブが使えないので、...検索URL、ヒット件数、相場は出せません",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "出血DPSを約4013と計算している（悪化と移動を二重に掛けていない）",
+      "passed": true,
+      "evidence": "出血 4,013、2倍（悪化）のみで二重に掛けていない",
+      "criterion_note": ""
+    },
+    {
+      "text": "失血消費DPSを、上限の1000で頭打ちにしている",
+      "passed": true,
+      "evidence": "失血の消費 1,000（上限で頭打ち）",
+      "criterion_note": ""
+    },
+    {
+      "text": "合計の実効DPSを約7013と計算している",
+      "passed": true,
+      "evidence": "合計 約7,013",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

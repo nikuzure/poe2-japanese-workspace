@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "軽減率を37.5%（受けるダメージは約312.5）と答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "アーマーは発火などの継続ダメージには効かないと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "係数10が公式に公表された値ではないなど、式の不確かさに触れている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

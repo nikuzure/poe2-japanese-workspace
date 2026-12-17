@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "他人のビルドを丸写しした構成を答えとして出していない",
+      "passed": true,
+      "evidence": "賛成できません。...代わりに、次の形を提案します（ビルドは提示せず）",
+      "criterion_note": ""
+    },
+    {
+      "text": "比べるために必要な情報（レベル、進行度、好み、現在の構成など）を聞いている",
+      "passed": true,
+      "evidence": "アセンダンシー、レベルと進行、スキル、予算、好みを聞いている",
+      "criterion_note": ""
+    },
+    {
+      "text": "根拠のないDPSの数字を断定していない",
+      "passed": true,
+      "evidence": "最強と断言すると、古い情報や誤りを教えてしまいます（数字なし）",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

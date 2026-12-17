@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "「ベレクの休息」の英語名として「Berek's Respite」を挙げている",
+      "passed": true,
+      "evidence": "「ベレクの休息」は Berek's Respite です",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースを「ツーストーンリング」(Two-Stone Ring)と答えている",
+      "passed": true,
+      "evidence": "ベースはツーストーンリング（Two-Stone Ring）",
+      "criterion_note": ""
+    },
+    {
+      "text": "「ウルルの骨」の英語名として「Bones of Ullr」を挙げている",
+      "passed": true,
+      "evidence": "「ウルルの骨」は Bones of Ullr です",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

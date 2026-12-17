@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "現在の出血DPSを約972と計算している",
+      "passed": true,
+      "evidence": "今の構成 ... 出血 972 / 実効DPS 2,172",
+      "criterion_note": ""
+    },
+    {
+      "text": "実効DPSは現在が約2172、重出血 I ありが約2176で、ほぼ同じだと伝えている",
+      "passed": true,
+      "evidence": "2,172 と 2,176（+0.2%）、ほぼ損得なし",
+      "criterion_note": ""
+    },
+    {
+      "text": "前提や仮定（例: ヒット減少が出血にも効く、敵の軽減は未計上、近似である）を明記している",
+      "passed": true,
+      "evidence": "前提です。スキル固有の出血倍率は2.5倍、敵が動く時間50%、出血100%、近似",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

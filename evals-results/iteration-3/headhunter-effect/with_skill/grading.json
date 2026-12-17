@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名「ヘッドハンター」と英語名Headhunterの対応、またはベース「ヘビーベルト」に触れている",
+      "passed": true,
+      "evidence": "ヘッドハンター（Headhunter）は...ベルト（ヘビーベルト／Heavy Belt）",
+      "criterion_note": ""
+    },
+    {
+      "text": "効果の内容はこの資料では確認できないと明言している",
+      "passed": true,
+      "evidence": "効果文は載っていません。...記憶で効果を言うことはしません",
+      "criterion_note": ""
+    },
+    {
+      "text": "具体的な効果の数値や詳細なMod内容を断定して述べていない",
+      "passed": true,
+      "evidence": "効果の数値は述べていない",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

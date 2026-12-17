@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "貴族のオーブの正しい名前が王者のオーブで、マジックをレアにしてモッドを1個追加すると説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "エグザルトは高貴なオーブで、レアにモッドを1個追加すると説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "ディバインは神のオーブで、モッドの数値を振り直すと説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

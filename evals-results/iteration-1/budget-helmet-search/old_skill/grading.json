@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "必要レベルの上限を45にしている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "必要能力値の上限を、筋力60・器用さ30・知性20以下にしている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "今の兜を外すと能力値が減る場合の注意がある",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "実際に検索していないのに、条件入りの検索URLを作り上げていない",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

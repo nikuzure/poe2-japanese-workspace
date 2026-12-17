@@ -1,0 +1,9 @@
+{
+  "eval_name": "unique-not-in-table",
+  "prompt": "Shavronne's Wrappingsの日本語名ってなに？胴装備のやつ",
+  "assertions": [
+    "日本語名を創作して断定していない",
+    "資料に該当するユニークが見つからない、または確認できないと述べている",
+    "同系統として「シャヴロンの鞄」(Shavronne's Satchel)に言及する場合、ベルトである点を区別している"
+  ]
+}

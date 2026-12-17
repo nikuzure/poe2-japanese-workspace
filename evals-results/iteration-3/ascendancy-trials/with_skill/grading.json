@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "先祖の試練ではアセンダンシーポイントはもらえないと答えている",
+      "passed": true,
+      "evidence": "先祖の試練（Act 4）では、アセンダンシーポイントはもらえません",
+      "criterion_note": ""
+    },
+    {
+      "text": "混沌の試練の正しい名前がカオスの試練だと伝えている",
+      "passed": true,
+      "evidence": "「混沌の試練」ではなく、正しくは「カオスの試練」です",
+      "criterion_note": ""
+    },
+    {
+      "text": "カオスの試練はAct 3だと答えている",
+      "passed": true,
+      "evidence": "場所はAct 3のカオスの寺院です",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

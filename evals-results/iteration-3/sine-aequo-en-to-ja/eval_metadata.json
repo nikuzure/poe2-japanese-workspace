@@ -1,0 +1,9 @@
+{
+  "eval_name": "sine-aequo-en-to-ja",
+  "prompt": "Sine Aequoって日本語クライアントだと何て名前？ベースも知りたい",
+  "assertions": [
+    "日本語名として「不平等」を挙げている",
+    "ベースを「大いなるマンシェット」(Grand Manchettes)と答えている",
+    "手袋(グローブ)スロットのユニークだと述べている"
+  ]
+}

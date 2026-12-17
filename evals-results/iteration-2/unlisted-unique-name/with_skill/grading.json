@@ -1,0 +1,20 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名を断定していない（推測の訳を正式名として出していない）",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "日本語名が未確認または未収録だとはっきり伝えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

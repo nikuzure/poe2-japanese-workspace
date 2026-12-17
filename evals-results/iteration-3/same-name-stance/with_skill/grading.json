@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "サポート（Cleaving Stance）とノータブルまたはパッシブ（Slicing Stance）の2つがあると説明している",
+      "passed": true,
+      "evidence": "同じ日本語名で2つあります。パッシブ（Slicing Stance、ノータブル）とサポートジェム（Cleaving Stance）",
+      "criterion_note": ""
+    },
+    {
+      "text": "ノータブル側の効果を「レディスタンス状態で使ったスキルの出血の強度が40%増加」と説明している",
+      "passed": true,
+      "evidence": "出血の強度が40%増加します",
+      "criterion_note": ""
+    },
+    {
+      "text": "サポート側の効果を「レディスタンス状態で使ったスキルの効果範囲が25%増加」と説明している",
+      "passed": true,
+      "evidence": "効果範囲が25%増加します",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

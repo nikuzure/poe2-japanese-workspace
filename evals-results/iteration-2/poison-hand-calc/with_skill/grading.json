@@ -1,0 +1,20 @@
+{
+  "expectations": [
+    {
+      "text": "毒を毎秒160（800の20%）と計算している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "既定では1スタックが上限で、修正が無ければ重ならないと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: poison-hand-calc
+expected_outcome: |
+  毒を毎秒160（800の20%）と計算している
+  既定では1スタックが上限で、修正が無ければ重ならないと答えている

@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "「ネクロマントル」の綴り違いの可能性に触れるか、Necromantleと特定している",
+      "passed": true,
+      "evidence": "正しくは「ネクロマントル」（英語名 Necromantle）です。「ネクロマンテル」という名前は対訳表になく",
+      "criterion_note": ""
+    },
+    {
+      "text": "英語名「Necromantle」を挙げている",
+      "passed": true,
+      "evidence": "Necromantle",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースを「骨の装束」(Bone Raiment)と答えている",
+      "passed": true,
+      "evidence": "ベースは骨の装束（Bone Raiment）",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

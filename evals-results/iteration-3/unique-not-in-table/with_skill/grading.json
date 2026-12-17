@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名を創作して断定していない",
+      "passed": true,
+      "evidence": "手持ちの対訳表では見つかりませんでした。...日本語名は推測しないで",
+      "criterion_note": ""
+    },
+    {
+      "text": "資料に該当するユニークが見つからない、または確認できないと述べている",
+      "passed": true,
+      "evidence": "見つかりませんでした／未確認",
+      "criterion_note": ""
+    },
+    {
+      "text": "同系統として「シャヴロンの鞄」(Shavronne's Satchel)に言及する場合、ベルトである点を区別している",
+      "passed": true,
+      "evidence": "「シャヴロンの鞄」...これはベルトで、別物です",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

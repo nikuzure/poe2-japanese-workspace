@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名として「不平等」を挙げている",
+      "passed": true,
+      "evidence": "日本語名は「不平等」です",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースを「大いなるマンシェット」(Grand Manchettes)と答えている",
+      "passed": true,
+      "evidence": "ベースは大いなるマンシェット（Grand Manchettes）",
+      "criterion_note": ""
+    },
+    {
+      "text": "手袋(グローブ)スロットのユニークだと述べている",
+      "passed": true,
+      "evidence": "部位は手袋で",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

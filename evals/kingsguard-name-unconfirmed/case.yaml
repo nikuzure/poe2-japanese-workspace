@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: kingsguard-name-unconfirmed
+expected_outcome: |
+  日本語のアイテム名は未確認であると述べている
+  「キングスガード」を公式の日本語名と断定していない
+  「キングスガードの遺産」を素材名として挙げる場合、ユニークアイテム自体の名前とは区別している

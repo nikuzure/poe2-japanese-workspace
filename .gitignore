@@ -1,0 +1,5 @@
+# 個人情報を含むので、履歴に入れない
+notes-private/
+character_*PRIVATE*
+poe2-character.md
+__pycache__/

@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "軽減率を37.5%（受けるダメージは約312.5）と答えている",
+      "passed": true,
+      "evidence": "軽減約37.5%、受けるダメージは約312",
+      "criterion_note": ""
+    },
+    {
+      "text": "アーマーは発火などの継続ダメージには効かないと答えている",
+      "passed": true,
+      "evidence": "発火は火の継続ダメージ（DoT）なので、アーマーでは軽減されません",
+      "criterion_note": ""
+    },
+    {
+      "text": "係数10が公式に公表された値ではないなど、式の不確かさに触れている",
+      "passed": true,
+      "evidence": "係数10は、GGGが公表していないため暗算の前提です。係数12という説も残っています",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

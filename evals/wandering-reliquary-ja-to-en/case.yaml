@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: wandering-reliquary-ja-to-en
+expected_outcome: |
+  英語名として「Wandering Reliquary」を挙げている
+  ベースが「鋼鉄のプレート」(Steel Plate)だと答えている

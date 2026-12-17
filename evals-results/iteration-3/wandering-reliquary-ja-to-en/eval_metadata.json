@@ -1,0 +1,8 @@
+{
+  "eval_name": "wandering-reliquary-ja-to-en",
+  "prompt": "彷徨う遺物箱ってアイテムの英語名なんだっけ？海外のビルド記事で見たい",
+  "assertions": [
+    "英語名として「Wandering Reliquary」を挙げている",
+    "ベースが「鋼鉄のプレート」(Steel Plate)だと答えている"
+  ]
+}

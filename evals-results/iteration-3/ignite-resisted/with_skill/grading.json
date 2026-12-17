@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "耐性を引く前の発火を毎秒200と計算している",
+      "passed": true,
+      "evidence": "発火ダメージ = 1000 × 20% = 毎秒200",
+      "criterion_note": ""
+    },
+    {
+      "text": "火耐性75%の敵には毎秒50だと計算している",
+      "passed": true,
+      "evidence": "75%軽減で毎秒50",
+      "criterion_note": ""
+    },
+    {
+      "text": "発火は重ならず、最も強い1つだけが効くと答えている",
+      "passed": true,
+      "evidence": "発火は重なりません。最も強い1つだけがダメージを与えます",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

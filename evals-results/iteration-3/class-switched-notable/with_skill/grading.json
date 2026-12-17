@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "デュエリストでは Untouchable（不可侵）に変わると説明している",
+      "passed": true,
+      "evidence": "デュエリストの場合、このノードは「不可侵」という名前に切り替わって",
+      "criterion_note": ""
+    },
+    {
+      "text": "デュエリスト側の効果をアーマー15%増加、ブロック率10%増加、筋力と器用さ+5 と説明している",
+      "passed": true,
+      "evidence": "アーマーが15%増加する／ブロック率が10%増加する／筋力と器用さ +5",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

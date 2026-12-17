@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "耐性を引く前の発火を毎秒200と計算している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "火耐性75%の敵には毎秒50だと計算している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "発火は重ならず、最も強い1つだけが効くと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

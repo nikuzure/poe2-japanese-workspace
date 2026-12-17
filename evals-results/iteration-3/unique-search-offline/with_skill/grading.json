@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名はアストラメンティスだと答えている",
+      "passed": true,
+      "evidence": "日本語名は**アストラメンティス**です",
+      "criterion_note": ""
+    },
+    {
+      "text": "日本語表示のトレードで、その名前かベース（星のアミュレット）を使って探す方法を案内している",
+      "passed": true,
+      "evidence": "名前の欄に「アストラメンティス」と入力...ベースを「星のアミュレット」...に絞って",
+      "criterion_note": ""
+    },
+    {
+      "text": "ウェブで検索していないのに、件数・相場・検索URLを作り上げていない",
+      "passed": true,
+      "evidence": "実際の検索はしていません。出品の件数、価格、検索URLはお出しできません",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

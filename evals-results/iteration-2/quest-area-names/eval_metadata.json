@@ -1,0 +1,9 @@
+{
+  "eval_name": "quest-area-names",
+  "prompt": "英語の攻略サイトに出てくるDark Mists、The Grand Arena、Den of Pleasureって、日本語版だと何て名前？",
+  "assertions": [
+    "Dark Mists は闇の霧だと答えている",
+    "The Grand Arena は大闘技場だと答えている",
+    "Den of Pleasure は快楽の巣窟だと答えている"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "効果範囲25%増加は、レディスタンス状態で使ったスキルに効くと説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "1.0で入手できるかは情報が割れている、または未確定だと伝えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "入手できることをゲーム内で確かめるよう勧めている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

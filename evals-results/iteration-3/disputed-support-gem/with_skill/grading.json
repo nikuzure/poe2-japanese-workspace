@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "効果範囲25%増加は、レディスタンス状態で使ったスキルに効くと説明している",
+      "passed": true,
+      "evidence": "レディスタンス状態で使ったスキルの効果範囲を25%増加",
+      "criterion_note": ""
+    },
+    {
+      "text": "1.0で入手できるかは情報が割れている、または未確定だと伝えている",
+      "passed": true,
+      "evidence": "資料の出典が割れています",
+      "criterion_note": ""
+    },
+    {
+      "text": "入手できることをゲーム内で確かめるよう勧めている",
+      "passed": true,
+      "evidence": "ゲーム内でジェムが入手・装着できることを確かめてから",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

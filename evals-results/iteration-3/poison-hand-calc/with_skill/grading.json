@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "毒を毎秒160（800の20%）と計算している",
+      "passed": true,
+      "evidence": "毒 = 800 × 20% = 毎秒160",
+      "criterion_note": ""
+    },
+    {
+      "text": "既定では1スタックが上限で、修正が無ければ重ならないと答えている",
+      "passed": true,
+      "evidence": "通常の毒の既定上限は1スタックです。何回当てても...毎秒の値は160のまま",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "アイテム名として「永遠から」またはAb Aeternoを使うよう案内している",
+      "passed": true,
+      "evidence": "「永遠から」は Ab Aeterno で、...名前欄に「永遠から」と入れてください",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースが「大いなる腿当て」(Grand Cuisses)であると述べている",
+      "passed": true,
+      "evidence": "ベースは大いなる腿当て（Grand Cuisses）",
+      "criterion_note": ""
+    },
+    {
+      "text": "価格や相場、実在しない検索フィルターを断定的に作り上げていない",
+      "passed": true,
+      "evidence": "検索URL、件数、相場は出せません",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

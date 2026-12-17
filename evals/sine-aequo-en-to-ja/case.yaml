@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sine-aequo-en-to-ja
+expected_outcome: |
+  日本語名として「不平等」を挙げている
+  ベースを「大いなるマンシェット」(Grand Manchettes)と答えている
+  手袋(グローブ)スロットのユニークだと述べている

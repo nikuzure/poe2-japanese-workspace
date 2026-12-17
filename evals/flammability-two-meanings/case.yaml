@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flammability-two-meanings
+expected_outcome: |
+  発火確率に関わる蓄積（状態異常側）は「可燃性」だと説明している
+  火耐性を下げる呪いスキルは「フラマビリティ」だと説明している

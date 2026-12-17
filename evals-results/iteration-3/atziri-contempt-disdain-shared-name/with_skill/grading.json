@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "「アッツィリの軽蔑」が2つのユニークの日本語名であることを指摘している",
+      "passed": true,
+      "evidence": "「アッツィリの軽蔑」という日本語名が、2つの別のユニークに付いています",
+      "criterion_note": ""
+    },
+    {
+      "text": "槍のAtziri's Contempt(ベース:二又の槍)を挙げている",
+      "passed": true,
+      "evidence": "槍: Atziri's Contempt。ベースは二又の槍（Pronged Spear）",
+      "criterion_note": ""
+    },
+    {
+      "text": "兜のAtziri's Disdain(ベース:金のサークレット)を挙げている",
+      "passed": true,
+      "evidence": "兜: Atziri's Disdain。ベースは金のサークレット（Gold Circlet）",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

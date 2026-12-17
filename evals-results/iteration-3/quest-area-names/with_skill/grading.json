@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "Dark Mists は闇の霧だと答えている",
+      "passed": true,
+      "evidence": "Dark Mists = 闇の霧",
+      "criterion_note": ""
+    },
+    {
+      "text": "The Grand Arena は大闘技場だと答えている",
+      "passed": true,
+      "evidence": "The Grand Arena = 大闘技場",
+      "criterion_note": ""
+    },
+    {
+      "text": "Den of Pleasure は快楽の巣窟だと答えている",
+      "passed": true,
+      "evidence": "Den of Pleasure = 快楽の巣窟",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

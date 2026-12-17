@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: league-keywords
+expected_outcome: |
+  Forgemark はフォージマークだと答えている
+  Blood Marked の日本語表記は未確認だと伝え、断定していない

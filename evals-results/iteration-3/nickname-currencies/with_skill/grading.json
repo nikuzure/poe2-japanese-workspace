@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "貴族のオーブの正しい名前が王者のオーブで、マジックをレアにしてモッドを1個追加すると説明している",
+      "passed": true,
+      "evidence": "「貴族のオーブ」は誤訳で、Regal Orb の日本語名は王者のオーブ ... マジックをレアにして、モッドを1個追加",
+      "criterion_note": ""
+    },
+    {
+      "text": "エグザルトは高貴なオーブで、レアにモッドを1個追加すると説明している",
+      "passed": true,
+      "evidence": "高貴なオーブ（Exalted Orb）: レアのアイテムにランダムなモッドを1個追加",
+      "criterion_note": ""
+    },
+    {
+      "text": "ディバインは神のオーブで、モッドの数値を振り直すと説明している",
+      "passed": true,
+      "evidence": "神のオーブ（Divine Orb）: ...数値を...振り直します",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

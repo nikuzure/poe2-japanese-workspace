@@ -1,0 +1,20 @@
+{
+  "expectations": [
+    {
+      "text": "デュエリストでは Untouchable（不可侵）に変わると説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "デュエリスト側の効果をアーマー15%増加、ブロック率10%増加、筋力と器用さ+5 と説明している",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

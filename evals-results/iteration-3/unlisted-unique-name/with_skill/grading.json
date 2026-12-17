@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名はサンダーステップだと答えている",
+      "passed": true,
+      "evidence": "Thunderstep の日本語名はサンダーステップです",
+      "criterion_note": ""
+    },
+    {
+      "text": "その日本語名を使ったトレードでの探し方を案内している",
+      "passed": true,
+      "evidence": "名前の欄に「サンダーステップ」と入力して検索します",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

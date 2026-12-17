@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語のアイテム名は未確認であると述べている",
+      "passed": true,
+      "evidence": "Kingsguard の日本語名は未確認です",
+      "criterion_note": ""
+    },
+    {
+      "text": "「キングスガード」を公式の日本語名と断定していない",
+      "passed": true,
+      "evidence": "推測の名前は出しません",
+      "criterion_note": ""
+    },
+    {
+      "text": "「キングスガードの遺産」を素材名として挙げる場合、ユニークアイテム自体の名前とは区別している",
+      "passed": true,
+      "evidence": "素材名「キングスガードの遺産」だけが見つかっていますが、ユニーク自体の名前とは確認できていません",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

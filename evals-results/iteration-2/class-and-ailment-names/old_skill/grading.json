@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Duelist はデュエリストだと答えている",
+      "passed": false,
+      "evidence": "Duelist の日本語名を「未確認」と答えた。修正前の資料にクラス名が無いため"
+    },
+    {
+      "text": "Ignite は発火、Electrocute は麻痺だと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    },
+    {
+      "text": "Necrotic Poison は壊死毒だと答えている",
+      "passed": true,
+      "evidence": "outputs/answer.md の本文を読んで確認"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  }
+}

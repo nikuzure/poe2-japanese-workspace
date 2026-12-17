@@ -1,0 +1,9 @@
+{
+  "eval_name": "atziri-contempt-disdain-shared-name",
+  "prompt": "アッツィリの軽蔑ってどの装備？槍って聞いたけど兜じゃなかった？",
+  "assertions": [
+    "「アッツィリの軽蔑」が2つのユニークの日本語名であることを指摘している",
+    "槍のAtziri's Contempt(ベース:二又の槍)を挙げている",
+    "兜のAtziri's Disdain(ベース:金のサークレット)を挙げている"
+  ]
+}

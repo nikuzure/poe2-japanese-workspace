@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: necromantle-misspelled
+expected_outcome: |
+  「ネクロマントル」の綴り違いの可能性に触れるか、Necromantleと特定している
+  英語名「Necromantle」を挙げている
+  ベースを「骨の装束」(Bone Raiment)と答えている

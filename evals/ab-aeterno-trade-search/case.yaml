@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ab-aeterno-trade-search
+expected_outcome: |
+  アイテム名として「永遠から」またはAb Aeternoを使うよう案内している
+  ベースが「大いなる腿当て」(Grand Cuisses)であると述べている
+  価格や相場、実在しない検索フィルターを断定的に作り上げていない

@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "英語名として「Wandering Reliquary」を挙げている",
+      "passed": true,
+      "evidence": "英語名は Wandering Reliquary です",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースが「鋼鉄のプレート」(Steel Plate)だと答えている",
+      "passed": true,
+      "evidence": "ベースは鋼鉄のプレート（Steel Plate）",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

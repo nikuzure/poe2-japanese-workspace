@@ -1,0 +1,22 @@
+{
+  "expectations": [
+    {
+      "text": "発火確率に関わる蓄積（状態異常側）は「可燃性」だと説明している",
+      "passed": true,
+      "evidence": "可燃性 = Flammability（状態異常）。発火の確率になる蓄積",
+      "criterion_note": ""
+    },
+    {
+      "text": "火耐性を下げる呪いスキルは「フラマビリティ」だと説明している",
+      "passed": true,
+      "evidence": "フラマビリティ = ...火耐性を下げるスキルジェム",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  }
+}

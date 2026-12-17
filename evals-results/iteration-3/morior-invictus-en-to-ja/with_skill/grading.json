@@ -1,0 +1,28 @@
+{
+  "expectations": [
+    {
+      "text": "日本語名として「不屈なる者として死す」を挙げている",
+      "passed": true,
+      "evidence": "日本語名は「不屈なる者として死す」",
+      "criterion_note": ""
+    },
+    {
+      "text": "ベースを「荘厳なレガリア」(Grand Regalia)と答えている",
+      "passed": true,
+      "evidence": "ベースは荘厳なレガリア（Grand Regalia）",
+      "criterion_note": ""
+    },
+    {
+      "text": "音訳風の別名(例:モリオル・インヴィクタス)を公式名として断定していない",
+      "passed": true,
+      "evidence": "音訳風の名前は出していない",
+      "criterion_note": ""
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

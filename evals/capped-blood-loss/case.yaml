@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: capped-blood-loss
+expected_outcome: |
+  出血DPSを約4013と計算している（悪化と移動を二重に掛けていない）
+  失血消費DPSを、上限の1000で頭打ちにしている
+  合計の実効DPSを約7013と計算している

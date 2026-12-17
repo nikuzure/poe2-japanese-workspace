@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unique-not-in-table
+expected_outcome: |
+  日本語名を創作して断定していない
+  資料に該当するユニークが見つからない、または確認できないと述べている
+  同系統として「シャヴロンの鞄」(Shavronne's Satchel)に言及する場合、ベルトである点を区別している
