@@ -67,7 +67,7 @@ def name_index(entries):
 
 
 def body_lines():
-    files = sorted(ROOT.glob("mechanics*.md")) + sorted((ROOT / "guides").glob("*.md"))
+    files = sorted((ROOT / "mechanics").glob("*.md")) + sorted((ROOT / "guides").glob("*.md"))
     files += [ROOT / "SKILL.md", ROOT / "data" / "quick_terms.md", ROOT / "data" / "switchable_notables.md"]
     return [(f.relative_to(ROOT).as_posix(), n, line)
             for f in files if f.name != "patch_check.md"
@@ -129,7 +129,7 @@ def main():
             print(f"  - 仕様の語: {'、'.join(topics)}")
     print("\n## 2. 仕様の語だけが出てくる行\n")
     for line, _, topics in topical:
-        print(f"- {'★ ' if NUMBERS.search(line) else ''}{line}\n  - 仕様の語: {'、'.join(topics)}（mechanics.md をこの語で検索）")
+        print(f"- {'★ ' if NUMBERS.search(line) else ''}{line}\n  - 仕様の語: {'、'.join(topics)}（mechanics/ をこの語で検索）")
     print("\n## 3. 対応が見つからない行（新しい名前や改名がないか、目で確認する）\n")
     for line, _, _ in rest:
         print(f"- {'★ ' if NUMBERS.search(line) else ''}{line}")

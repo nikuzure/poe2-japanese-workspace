@@ -33,7 +33,7 @@
 - Ready Stance = レディスタンス（1.0.0c で説明文が更新された。スキル使用でスタンスが消費されるかは要再確認。`data/patch_status.md`）
 - Blood Loss = 失血（ブラッドロスではない）
 - Pit Fighter = 闘技場の戦士 / Blood of the Arena = 闘技場の血（2026-12-14 確認）
-- Concentrated Area = 効果範囲集中（範囲ダメージ+30% final、効果範囲-50% final。ローカルDBのstat名で確認）
+- Concentrated Area = 効果範囲集中（範囲ダメージ+30% final、効果範囲-50% final）
 - Engage = エンゲージ（1.0.0c公式で、エンレイジと誤表示されていたと修正。パリィのデバフを消費して爆発＋フレンジーチャージ）
 - Skewer = スキュワー（弱点区間を付与。ボス開幕かヘビースタン後に刺す。
   付与後はヘビースタンまで再付与不可。二刀流で区間2つ。

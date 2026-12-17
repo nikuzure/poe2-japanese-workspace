@@ -17,5 +17,5 @@
 ## 残っていること
 
 - レディスタンスのキーワード説明が 1.0.0c で更新された。スキルを使うとブラッド／サンドスタンスが
-  消費されるかは、ゲーム内の説明文で要確認（関係する場所: `mechanics.md` §7、`guides/build_calc.md`）
+  消費されるかは、ゲーム内の説明文で要確認（関係する場所: `mechanics/stance_charges.md` §7.1）
 - 改名後の Sanguar Resin / Sanguar Thread / Sanguar Oil の日本語名は未確認

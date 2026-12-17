@@ -22,7 +22,7 @@
 
 - ⚠原石Lvは彫刻に必要な原石レベル、要求LvはジェムLv1時点の要求
   キャラレベル。ジェムを上げると要求Lvも上がる。一般表は
-  `mechanics_detail_gems_passives_crafting.md` §4.1。原石Lv/要求Lv列は
+  `mechanics/gems.md` §4.1。原石Lv/要求Lv列は
   ローカルDB由来で、「—」は原石彫刻対象外または非live。
 - 効果欄はSkewerを除く全件が（要約）で、Skewerのみ数値詳細行。
   説明文の条件・対象範囲は保持したが、ダメージ倍率・持続時間等の
