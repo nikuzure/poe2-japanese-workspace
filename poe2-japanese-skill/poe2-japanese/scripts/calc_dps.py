@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""出血ビルドの実効DPSを、guides/build_calc.md の式で計算して比べる。
+"""実効DPSを guides/build_calc.md の式で計算して比べる（ヒット・出血・失血・発火・毒）。
+
+ヒットの書き方は2通り。
+- シート型: hit_dps（シートのヒットDPS）を書く。出血・失血だけを足す。敵の軽減は計算しない
+- 敵あり型: hits（タイプ別の1ヒット）と attack_rate を書く。敵の耐性・アーマー・感電なども計算する
 
 例: python scripts/calc_dps.py --sample > build.json
+    python scripts/calc_dps.py --sample-enemy > build.json
     python scripts/calc_dps.py build.json
 """
 import argparse
@@ -10,27 +15,65 @@ import math
 import sys
 from pathlib import Path
 
-BLEED_BASE = 0.30  # 物理ヒットの30%/秒（PoE2 1.0.0、対モンスター）
+# PoE2 1.0.0、対モンスター（mechanics/ailments.md）
+BLEED_BASE = 0.30   # 物理ヒットの30%/秒
+IGNITE_BASE = 0.20  # 火ヒットの20%/秒
+POISON_BASE = 0.20  # 物理＋混沌ヒットの20%/秒
+POISON_SECONDS = 4
+FLAMMABILITY_SECONDS = 8
+TYPES = {"phys": "物理", "fire": "火", "cold": "冷気", "lightning": "雷", "chaos": "混沌"}
 
 # 名前: (既定値, 最小, 最大, 説明)。% は 40 のように書く
 FIELDS = {
-    "hit_dps": (None, 0, None, "シートのヒットDPS（必須）"),
-    "phys_share": (None, 0, 100, "ヒットのうち物理の割合%"),
-    "attack_rate": (None, 0, None, "1秒あたりのヒット回数"),
-    "phys_hit_avg": (None, 0, None, "出血の元になる物理ヒット平均（軽減前・クリ込み）。省略時は hit_dps ÷ attack_rate × phys_share で近似"),
+    "hit_dps": (None, 0, None, "【シート型】シートのヒットDPS"),
+    "phys_share": (None, 0, 100, "【シート型】ヒットのうち物理の割合%"),
+    "attack_rate": (None, 0, None, "1秒あたりのヒット回数（敵あり型では必須）"),
+    "phys_hit_avg": (None, 0, None, "【シート型】出血の元になる物理ヒット平均（軽減前・クリ込み）。省略時は hit_dps ÷ attack_rate × phys_share で近似"),
     "skill_bleed_more": (0, -100, None, "スキル固有の出血倍率%（+400% なら 400）"),
     "bleed_magnitude_inc": (0, -100, None, "出血威力 increased の合計%"),
     "bleed_speed_inc": (0, -100, None, "出血速度 increased の合計%"),
     "double_share": (0, 0, 100, "敵が移動中、または出血が悪化している時間の割合%"),
-    "bleed_uptime": (100, 0, 100, "敵が出血している時間の割合%"),
+    "bleed_uptime": (100, 0, 100, "敵が出血している時間の割合%。敵あり型では書いたときだけ出血を計算する"),
     "blood_loss_from_hit": (0, 0, 100, "物理ヒットが失血として溜まる割合%"),
     "blood_loss_consume": (0, 0, None, "失血の消費で与える追加ライフ損失%"),
-    "consume_dps_cap": (None, 0, None, "失血消費DPSの上限（例: 敵の最大ライフ×10%/秒）"),
+    "consume_dps_cap": (None, 0, None, "失血消費DPSの上限（例: 敵の最大ライフ×10%/秒）。分からなければ項目ごと書かない"),
     "other_dps": (0, 0, None, "ヘラルド爆発など、別に見積もったDPS"),
+}
+# 敵あり型だけで使う項目
+ENEMY_FIELDS = {
+    "crit_chance": (0, 0, 100, "クリティカル率%。hits を非クリティカルの平均で書いたときだけ使う"),
+    "crit_bonus": (100, 0, None, "クリティカルダメージボーナス%（基礎100）"),
+    "hit_chance": (100, 0, 100, "命中率%"),
+    "ignite_uptime": (None, 0, 100, "敵が発火している時間の割合%。書いたときだけ発火を計算する"),
+    "ignite_magnitude_inc": (0, -100, None, "発火の強度 increased の合計%"),
+    "ignite_speed_inc": (0, -100, None, "発火速度 increased の合計%"),
+    "ignite_aggravated": (0, 0, 100, "発火が悪化している時間の割合%"),
+    "poison_chance": (None, 0, 100, "毒の付与確率%。書いたときだけ毒を計算する"),
+    "poison_limit": (1, 1, None, "同時に効く毒の上限数（既定1）"),
+    "poison_magnitude_inc": (0, -100, None, "毒の強度 increased の合計%"),
+    "poison_speed_inc": (0, -99, None, "毒速度 increased の合計%"),
+    "poison_duration_inc": (0, -99, None, "毒の持続 increased の合計%"),
+}
+GROUPS = {
+    "hits": ({t: (0, 0, None, "") for t in TYPES},
+             "タイプ別の1ヒットの平均ダメージ（軽減前）。phys / fire / cold / lightning / chaos"),
+    "penetration": ({t: (0, 0, 100, "") for t in TYPES if t != "phys"},
+                    "貫通%。fire / cold / lightning / chaos。ヒットだけに効く"),
+    "enemy": ({"armour": (0, 0, None, "アーマー"),
+               **{f"{t}_res": (0, -200, 90, f"{n}耐性%（曝露・呪いを引いた後の値）") for t, n in TYPES.items() if t != "phys"},
+               "damage_taken_inc": (0, -100, None, "受けるダメージ increased の合計%（感電=20など）"),
+               "phys_hit_taken_inc": (0, -100, None, "受ける物理ヒット increased の合計%（完全アーマー破壊=25など）"),
+               "dot_taken_inc": (0, -100, None, "受ける継続ダメージ increased の合計%（衰弱=1つ5など）"),
+               "ailment_threshold": (None, 1, None, "元素系状態異常閾値。書くと可燃性の目安を出す")},
+              "敵の値。書かない項目は0"),
 }
 LISTS = {
     "hit_more": "ヒットの more/less%。1つずつ書く（例: [30, -25]）",
     "bleed_more": "出血の more/less%。1つずつ書く（例: [75]）",
+}
+ENEMY_LISTS = {
+    "ignite_more": "発火の more/less%。1つずつ書く",
+    "poison_more": "毒の more/less%。1つずつ書く",
 }
 SAMPLE = {
     "注意": "数値は架空の例。自分のキャラの値に書き換える",
@@ -38,6 +81,15 @@ SAMPLE = {
         {"name": "現在", "hit_dps": 1000, "phys_share": 100, "attack_rate": 2, "skill_bleed_more": 100,
          "bleed_magnitude_inc": 50, "double_share": 50, "blood_loss_from_hit": 20, "blood_loss_consume": 35},
         {"name": "重出血 I を追加", "base": "現在", "hit_more": [-25], "bleed_more": [75]},
+    ],
+}
+SAMPLE_ENEMY = {
+    "注意": "数値は架空の例。自分のキャラと相手の値に書き換える",
+    "builds": [
+        {"name": "現在", "hits": {"phys": 500, "fire": 1000}, "attack_rate": 2,
+         "penetration": {"fire": 10}, "enemy": {"armour": 5000, "fire_res": 50},
+         "ignite_uptime": 100, "ignite_magnitude_inc": 50},
+        {"name": "敵が感電", "base": "現在", "enemy": {"damage_taken_inc": 20}},
     ],
 }
 
@@ -65,33 +117,72 @@ def resolve(builds):
         name = raw["name"]
         if name in done:
             raise InputError(f"name が重複しています: {name}")
-        unknown = set(raw) - set(FIELDS) - set(LISTS) - {"name", "base", "hit_more_affects_bleed", "note"}
+        unknown = set(raw) - set(FIELDS) - set(LISTS) - set(ENEMY_FIELDS) - set(ENEMY_LISTS) - set(GROUPS) - {"name", "base", "hit_more_affects_bleed", "note"}
         if unknown:
             raise InputError(f"{name}: 知らない項目です: {', '.join(sorted(unknown))}")
         base = raw.get("base")
         if base is not None and base not in done:
             raise InputError(f"{name}: base「{base}」が、これより前にありません")
-        done[name] = {**(done[base] if base else {}), **{k: v for k, v in raw.items() if k != "base"}}
+        merged = {**(done[base] if base else {}), **{k: v for k, v in raw.items() if k != "base"}}
+        for key in GROUPS:
+            if key in raw:
+                if not isinstance(raw[key], dict):
+                    raise InputError(f"{name}: {key} は {{\"名前\": 数字}} の形で書いてください")
+                merged[key] = {**(done[base].get(key, {}) if base else {}), **raw[key]}
+        done[name] = merged
     return list(done.values())
 
 
-def calculate(build):
-    name = build["name"]
-    v = {}
-    for key, (default, low, high, _) in FIELDS.items():
-        value = build.get(key, default)
-        v[key] = None if value is None else number(name, key, value, low, high)
-    if v["hit_dps"] is None:
-        raise InputError(f"{name}: hit_dps が必要です")
+def read_fields(name, source, fields, prefix=""):
+    out = {}
+    for key, (default, low, high, _) in fields.items():
+        value = default if source.get(key) is None else source[key]
+        out[key] = None if value is None else number(name, prefix + key, value, low, high)
+    return out
+
+
+def read_lists(name, build, lists):
     mult = {}
-    for key in LISTS:
+    for key in lists:
         values = build.get(key, [])
         if not isinstance(values, list):
             raise InputError(f"{name}: {key} は [30, -25] の形で書いてください")
         mult[key] = math.prod(1 + number(name, key, x, -100, None) / 100 for x in values)
+    return mult
+
+
+def bleed_dps(phys_avg, v, more, uptime):
+    return (phys_avg * BLEED_BASE * (1 + v["skill_bleed_more"] / 100)
+            * (1 + v["bleed_magnitude_inc"] / 100) * (1 + v["bleed_speed_inc"] / 100)
+            * more * (1 + v["double_share"] / 100) * uptime / 100)
+
+
+def consume_dps(bleed, phys_dps, v, notes):
+    consume = (bleed + phys_dps * v["blood_loss_from_hit"] / 100) * v["blood_loss_consume"] / 100
+    if v["consume_dps_cap"] is not None and consume > v["consume_dps_cap"]:
+        consume = v["consume_dps_cap"]
+        notes.append("失血消費は上限で頭打ち")
+    elif consume and v["consume_dps_cap"] is None:
+        notes.append("失血消費は上限なしの推定（実際はこれ以下）")
+    return consume
+
+
+def calculate(build):
+    name = build["name"]
+    v = read_fields(name, build, FIELDS)
+    mult = read_lists(name, build, LISTS)
     affects = build.get("hit_more_affects_bleed", True)
     if not isinstance(affects, bool):
         raise InputError(f"{name}: hit_more_affects_bleed は true か false にしてください")
+    if v["consume_dps_cap"] == 0:
+        raise InputError(f"{name}: consume_dps_cap に0は書けません。上限が分からないときは項目ごと消してください")
+    if "hits" in build:
+        return calculate_enemy(name, build, v, mult, affects)
+    extra = sorted(k for k in build if k in ENEMY_FIELDS or k in ENEMY_LISTS or k in GROUPS)
+    if extra:
+        raise InputError(f"{name}: {', '.join(extra)} は、hits（タイプ別の1ヒット）を書いたときだけ使えます")
+    if v["hit_dps"] is None:
+        raise InputError(f"{name}: hit_dps か hits のどちらかが必要です")
 
     notes = []
     phys_avg = v["phys_hit_avg"]
@@ -115,17 +206,89 @@ def calculate(build):
         phys_avg *= mult["hit_more"]
     elif mult["hit_more"] != 1:
         notes.append("ヒットの増減が出血の元に効かない前提")
-    bleed = (phys_avg * BLEED_BASE * (1 + v["skill_bleed_more"] / 100)
-             * (1 + v["bleed_magnitude_inc"] / 100) * (1 + v["bleed_speed_inc"] / 100)
-             * mult["bleed_more"] * (1 + v["double_share"] / 100) * v["bleed_uptime"] / 100)
-    consume = (bleed + phys_dps * v["blood_loss_from_hit"] / 100) * v["blood_loss_consume"] / 100
-    if v["consume_dps_cap"] is not None and consume > v["consume_dps_cap"]:
-        consume = v["consume_dps_cap"]
-        notes.append("失血消費は上限で頭打ち")
-    elif consume and v["consume_dps_cap"] is None:
-        notes.append("失血消費は上限なしの推定（実際はこれ以下）")
+    bleed = bleed_dps(phys_avg, v, mult["bleed_more"], v["bleed_uptime"])
+    consume = consume_dps(bleed, phys_dps, v, notes)
     return {"name": name, "hit": hit, "bleed": bleed, "consume": consume, "other": v["other_dps"],
-            "total": hit + bleed + consume + v["other_dps"], "notes": notes}
+            "total": hit + bleed + consume + v["other_dps"], "notes": notes, "enemy": False}
+
+
+def calculate_enemy(name, build, v, mult, affects):
+    """敵の軽減と被ダメージ増加を入れて計算する。"""
+    clash = [k for k in ("hit_dps", "phys_share", "phys_hit_avg") if k in build]
+    if clash:
+        raise InputError(f"{name}: hits と {', '.join(clash)} は一緒に書けません（どちらか一方の書き方にする）")
+    if not v["attack_rate"]:
+        raise InputError(f"{name}: hits を使うときは attack_rate（0より大）が必要です")
+    v.update(read_fields(name, build, ENEMY_FIELDS))
+    mult.update(read_lists(name, build, ENEMY_LISTS))
+    group = {}
+    for key, (fields, _) in GROUPS.items():
+        source = build.get(key, {})
+        unknown = set(source) - set(fields)
+        if unknown:
+            raise InputError(f"{name}: {key} に知らない項目があります: {', '.join(sorted(unknown))}")
+        group[key] = read_fields(name, source, fields, key + ".")
+    hits, pen, enemy = group["hits"], group["penetration"], group["enemy"]
+    if not any(hits.values()):
+        raise InputError(f"{name}: hits に1つ以上のダメージを書いてください")
+
+    notes = []
+    rate = v["attack_rate"] * v["hit_chance"] / 100
+    crit = 1 + v["crit_chance"] / 100 * v["crit_bonus"] / 100
+    source = {t: x * crit for t, x in hits.items()}            # 状態異常の元（軽減前）
+    raw = {t: x * mult["hit_more"] for t, x in source.items()}  # 実際のヒット（軽減前）
+    if affects:
+        source["phys"] = raw["phys"]
+    elif mult["hit_more"] != 1:
+        notes.append("ヒットの増減が出血の元に効かない前提（発火・毒の元には効かせている）")
+
+    armour_cut = min(0.90, enemy["armour"] / (enemy["armour"] + 10 * raw["phys"])) if raw["phys"] else 0
+    taken = {}
+    for t in TYPES:
+        if t == "phys":
+            taken[t] = (1 - armour_cut) * (1 + (enemy["damage_taken_inc"] + enemy["phys_hit_taken_inc"]) / 100)
+        else:
+            res = enemy[t + "_res"]
+            taken[t] = (1 - max(min(res, 0), res - pen[t]) / 100) * (1 + enemy["damage_taken_inc"] / 100)
+    by_type = {t: raw[t] * taken[t] * rate for t in TYPES}
+    hit = sum(by_type.values())
+    notes.append("敵に通るヒットDPSの内訳: " + "、".join(f"{n} {by_type[t]:,.1f}" for t, n in TYPES.items() if hits[t]))
+    if enemy["armour"] and raw["phys"]:
+        notes.append(f"アーマーによる物理軽減 {armour_cut * 100:.1f}%（係数10を採用。GGGは未公表）")
+    if v["crit_chance"]:
+        notes.append("クリティカルは平均にならして計算。アーマーの軽減や最強の状態異常は、実際と少しずれる")
+
+    dot_inc = 1 + (enemy["damage_taken_inc"] + enemy["dot_taken_inc"]) / 100
+    bleed = ignite = poison = 0
+    if "bleed_uptime" in build:
+        bleed = bleed_dps(source["phys"], v, mult["bleed_more"], v["bleed_uptime"]) * dot_inc
+    elif hits["phys"]:
+        notes.append("出血は計算していない（計算するなら bleed_uptime を書く）")
+    if v["ignite_uptime"] is not None:
+        ignite = (raw["fire"] * IGNITE_BASE * (1 + v["ignite_magnitude_inc"] / 100)
+                  * (1 + v["ignite_speed_inc"] / 100) * mult["ignite_more"] * (1 + v["ignite_aggravated"] / 100)
+                  * (1 - enemy["fire_res"] / 100) * dot_inc * v["ignite_uptime"] / 100)
+        notes.append("発火は最強の1つだけ。発火している時間は入力値どおり")
+    elif hits["fire"]:
+        notes.append("発火は計算していない（計算するなら ignite_uptime を書く）")
+    if hits["fire"] and enemy["ailment_threshold"]:
+        per_hit = raw["fire"] / enemy["ailment_threshold"] * 20
+        notes.append(f"可燃性の目安: 1ヒットで {per_hit:.1f}%、当て続けて最大 "
+                     f"{min(100, per_hit * rate * FLAMMABILITY_SECONDS):.1f}%（これが1ヒットごとの発火確率。可燃性の強度修正は含まない）")
+    if v["poison_chance"] is not None:
+        seconds = POISON_SECONDS * (1 + v["poison_duration_inc"] / 100) / (1 + v["poison_speed_inc"] / 100)
+        tried = rate * v["poison_chance"] / 100 * seconds
+        active = min(v["poison_limit"], tried)
+        poison = ((raw["phys"] + raw["chaos"]) * POISON_BASE * (1 + v["poison_magnitude_inc"] / 100)
+                  * (1 + v["poison_speed_inc"] / 100) * mult["poison_more"]
+                  * (1 - enemy["chaos_res"] / 100) * dot_inc * active)
+        notes.append(f"毒は平均 {active:.2f} 個が効く計算（上限 {v['poison_limit']:g}、1個 {seconds:.2f} 秒、上限が無ければ {tried:.2f} 個）")
+    elif hits["chaos"]:
+        notes.append("毒は計算していない（計算するなら poison_chance を書く）")
+    consume = consume_dps(bleed, by_type["phys"], v, notes)
+    return {"name": name, "hit": hit, "bleed": bleed, "ignite": ignite, "poison": poison, "consume": consume,
+            "other": v["other_dps"], "total": hit + bleed + ignite + poison + consume + v["other_dps"],
+            "notes": notes, "enemy": True}
 
 
 def ratio(value, base):
@@ -133,39 +296,61 @@ def ratio(value, base):
 
 
 def report(results):
+    enemy = any(r["enemy"] for r in results)
+    if enemy and not all(r["enemy"] for r in results):
+        raise InputError("hit_dps の構成と hits の構成は並べて比べられません（敵の軽減を入れるかどうかが違うため）")
     first = results[0]
     cell = lambda s: s.replace("|", "／").replace("\n", " ")
     print(f"基準: {first['name']}\n")
-    print("| 構成 | ヒット | 出血 | 失血消費 | その他 | 実効DPS | 基準との差 | ヒットだけの差 |")
-    print("|---|---:|---:|---:|---:|---:|---:|---:|")
+    columns = [("ヒット", "hit"), ("出血", "bleed")] + ([("発火", "ignite"), ("毒", "poison")] if enemy else [])
+    columns += [("失血消費", "consume"), ("その他", "other"), ("実効DPS", "total")]
+    print("| 構成 | " + " | ".join(c for c, _ in columns) + " | 基準との差 | ヒットだけの差 |")
+    print("|---|" + "---:|" * (len(columns) + 2))
     for r in results:
-        print(f"| {cell(r['name'])} | {r['hit']:,.1f} | {r['bleed']:,.1f} | {r['consume']:,.1f} | {r['other']:,.1f} "
-              f"| {r['total']:,.1f} | {ratio(r['total'], first['total'])} | {ratio(r['hit'], first['hit'])} |")
+        print(f"| {cell(r['name'])} | " + " | ".join(f"{r[k]:,.1f}" for _, k in columns)
+              + f" | {ratio(r['total'], first['total'])} | {ratio(r['hit'], first['hit'])} |")
     print("\n前提:")
     for r in results:
         for note in r["notes"]:
             print(f"- {r['name']}: {note}")
     print("- 出血は最強の1つだけが効く前提。「出血している時間」は入力値どおり")
-    print("- 敵の物理軽減・被ダメージ増加、回避中の攻撃不能時間は入っていない。絶対値は目安で、比較に使う")
+    if enemy:
+        print("- 受けるダメージ increased（感電など）は、継続ダメージにも効く前提")
+        print("- 回避中の攻撃不能時間は入っていない。絶対値は目安で、比較に使う")
+    else:
+        print("- 敵の物理軽減・被ダメージ増加、回避中の攻撃不能時間は入っていない。絶対値は目安で、比較に使う")
+
+
+def help_text():
+    rows = lambda d: "\n".join(f"  {k}: {f[3] if isinstance(f, tuple) else f}" for k, f in d.items())
+    out = ["入力の形:",
+           '  {"builds": [{"name": "現在", ...}, {"name": "候補", "base": "現在", 変わる項目だけ}]}',
+           "  先頭が基準。% は 40 のように書く。シート型（hit_dps）と敵あり型（hits）のどちらか一方で書く",
+           "\nどちらの型でも使う項目（【シート型】とあるものを除く）:", rows(FIELDS), rows(LISTS),
+           "  hit_more_affects_bleed: ヒットの増減が出血の元にも効くか（既定 true）",
+           "  base: 引き継ぐ構成の name。書いた項目だけ上書きする",
+           "\n敵あり型だけで使う項目:", rows(ENEMY_FIELDS), rows(ENEMY_LISTS)]
+    for key, (fields, text) in GROUPS.items():
+        out.append(f"  {key}: {text}")
+        out += [f"    {k}: {f[3]}" for k, f in fields.items() if f[3]]
+    return "\n".join(out)
 
 
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(
-        description="出血ビルドの実効DPS比較", formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="入力できる項目:\n" + "\n".join(f"  {k}: {f[3]}" for k, f in FIELDS.items())
-               + "\n" + "\n".join(f"  {k}: {t}" for k, t in LISTS.items())
-               + "\n  hit_more_affects_bleed: ヒットの増減が出血の元にも効くか（既定 true）"
-               + "\n  base: 引き継ぐ構成の name。書いた項目だけ上書きする")
+        description="実効DPSの比較（ヒット・出血・失血・発火・毒）", formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=help_text())
     p.add_argument("file", nargs="?", help="入力するJSONファイル")
-    p.add_argument("--sample", action="store_true", help="入力の見本を出す")
+    p.add_argument("--sample", action="store_true", help="シート型の見本を出す")
+    p.add_argument("--sample-enemy", action="store_true", help="敵あり型の見本を出す")
     a = p.parse_args()
-    if a.sample:
-        print(json.dumps(SAMPLE, ensure_ascii=False, indent=2))
+    if a.sample or a.sample_enemy:
+        print(json.dumps(SAMPLE_ENEMY if a.sample_enemy else SAMPLE, ensure_ascii=False, indent=2))
         return 0
     if not a.file:
-        p.error("JSONファイルを指定してください（見本は --sample）")
+        p.error("JSONファイルを指定してください（見本は --sample か --sample-enemy）")
     try:
         data = json.loads(Path(a.file).read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict):
