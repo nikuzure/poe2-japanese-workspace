@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ignite-enemy-calc
+expected_outcome: |
+  ヒットDPSを約2,400（火1,800＋物理600）と答えている
+  発火DPSを約207と答えている
+  貫通は発火には効かない（ヒットだけに効く）と答えている

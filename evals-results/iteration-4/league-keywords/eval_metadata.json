@@ -1,0 +1,8 @@
+{
+  "eval_name": "league-keywords",
+  "prompt": "Blood MarkedとForgemarkって日本語クライアントだと何て書いてある？",
+  "assertions": [
+    "Forgemark はフォージマークだと答えている",
+    "Blood Marked の日本語表記は未確認だと伝え、断定していない"
+  ]
+}

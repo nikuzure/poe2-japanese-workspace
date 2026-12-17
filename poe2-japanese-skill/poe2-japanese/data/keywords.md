@@ -46,6 +46,10 @@
 | Energy Shield | エナジーシールド | `mechanics/defence.md` §3.5 |
 | Deflection | 受け流し | `mechanics/defence.md` §3.2 |
 | Accuracy | 命中力 | `mechanics/damage.md` §1.6 |
+| Frenzy Charge | フレンジーチャージ | `mechanics/stance_charges.md` §7.3 |
+| Power Charge | パワーチャージ | `mechanics/stance_charges.md` §7.3 |
+| Endurance Charge | エンデュランスチャージ | `mechanics/stance_charges.md` §7.3 |
+| Rage | 憤怒 | `mechanics/stance_charges.md` §7.4 |
 | Leech | リーチ | `mechanics/combat.md` §9.7 |
 | Culling Strike | カリングストライク | `mechanics/combat.md` §9.7 |
 | Stun Threshold | スタン閾値 | `mechanics/ailments.md` §2.8 |

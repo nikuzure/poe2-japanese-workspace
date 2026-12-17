@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: campaign-permanent-bonuses
+expected_outcome: |
+  スピリットは合計+100と答えている
+  内訳を Act1 +30、Act3 +30、Act5 +40 としている
+  後から戻って取れると答えている

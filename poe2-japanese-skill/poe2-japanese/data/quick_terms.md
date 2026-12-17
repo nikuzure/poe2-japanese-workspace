@@ -27,9 +27,7 @@
 ### スキル・用語
 
 - Sand Scour = サンドスカー / Perforate = パーフォレイト / Rending Dash = レンディングダッシュ
-- Herald of Blood = ヘラルドオブブラッド: Lv6で付与した出血の強度12%増加
-  （2026-12-15 ゲーム内確認）。爆発は基礎物理22-33、半径1.5m、
-  爆発した敵の失血の15%をスケールできない物理アタックダメージとして与える
+- Herald of Blood = ヘラルドオブブラッド（爆発と出血威力の数値は `mechanics/ailments.md` §2.7）
 - Ready Stance = レディスタンス（1.0.0c で説明文が更新された。スキル使用でスタンスが消費されるかは要再確認。`data/patch_status.md`）
 - Blood Loss = 失血（ブラッドロスではない）
 - Pit Fighter = 闘技場の戦士 / Blood of the Arena = 闘技場の血（2026-12-14 確認）
@@ -56,5 +54,4 @@
 - Cross Strike = 十字斬り: 二刀流中、命中 +20%、移動速度 +3%
 - Blade Flurry: 二刀流中、攻撃速度 +8%
 - Guts and Glory: 攻撃ダメージ +15%、最近キルしていればダメージ +10%、筋力/器用さ +5
-- Crimson Assault（キーストーン）: 出血が悪化（Aggravated）、出血威力50% more、ただし基礎持続1秒。
-  回避の多いボス戦では出血が切れやすい点に注意
+- Crimson Assault（キーストーン）= クリムゾンアサルト（効果は `mechanics/passives.md` §5.6）

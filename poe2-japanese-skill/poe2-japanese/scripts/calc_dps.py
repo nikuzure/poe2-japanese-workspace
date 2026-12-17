@@ -259,7 +259,7 @@ def calculate_enemy(name, build, v, mult, affects):
         notes.append("クリティカルは平均にならして計算。アーマーの軽減や最強の状態異常は、実際と少しずれる")
 
     dot_inc = 1 + (enemy["damage_taken_inc"] + enemy["dot_taken_inc"]) / 100
-    bleed = ignite = poison = 0
+    bleed = ignite = poison = None  # None は「計算していない」
     if "bleed_uptime" in build:
         bleed = bleed_dps(source["phys"], v, mult["bleed_more"], v["bleed_uptime"]) * dot_inc
     elif hits["phys"]:
@@ -273,6 +273,8 @@ def calculate_enemy(name, build, v, mult, affects):
         notes.append("発火は計算していない（計算するなら ignite_uptime を書く）")
     if hits["fire"] and enemy["ailment_threshold"]:
         per_hit = raw["fire"] / enemy["ailment_threshold"] * 20
+        if v["ignite_uptime"] and per_hit * rate * FLAMMABILITY_SECONDS < 100:
+            notes.append("発火確率が100%に届かないので、発火している時間（ignite_uptime）は下げたほうがよい")
         notes.append(f"可燃性の目安: 1ヒットで {per_hit:.1f}%、当て続けて最大 "
                      f"{min(100, per_hit * rate * FLAMMABILITY_SECONDS):.1f}%（これが1ヒットごとの発火確率。可燃性の強度修正は含まない）")
     if v["poison_chance"] is not None:
@@ -285,9 +287,12 @@ def calculate_enemy(name, build, v, mult, affects):
         notes.append(f"毒は平均 {active:.2f} 個が効く計算（上限 {v['poison_limit']:g}、1個 {seconds:.2f} 秒、上限が無ければ {tried:.2f} 個）")
     elif hits["chaos"]:
         notes.append("毒は計算していない（計算するなら poison_chance を書く）")
-    consume = consume_dps(bleed, by_type["phys"], v, notes)
+    if v["blood_loss_from_hit"] and v["blood_loss_consume"]:
+        notes.append("失血は、敵の軽減後の物理ヒットから溜まる前提（軽減前か後かは未確認）")
+    dots = (bleed or 0) + (ignite or 0) + (poison or 0)
+    consume = consume_dps(bleed or 0, by_type["phys"], v, notes)
     return {"name": name, "hit": hit, "bleed": bleed, "ignite": ignite, "poison": poison, "consume": consume,
-            "other": v["other_dps"], "total": hit + bleed + ignite + poison + consume + v["other_dps"],
+            "other": v["other_dps"], "total": hit + dots + consume + v["other_dps"],
             "notes": notes, "enemy": True}
 
 
@@ -307,7 +312,7 @@ def report(results):
     print("| 構成 | " + " | ".join(c for c, _ in columns) + " | 基準との差 | ヒットだけの差 |")
     print("|---|" + "---:|" * (len(columns) + 2))
     for r in results:
-        print(f"| {cell(r['name'])} | " + " | ".join(f"{r[k]:,.1f}" for _, k in columns)
+        print(f"| {cell(r['name'])} | " + " | ".join("—" if r[k] is None else f"{r[k]:,.1f}" for _, k in columns)
               + f" | {ratio(r['total'], first['total'])} | {ratio(r['hit'], first['hit'])} |")
     print("\n前提:")
     for r in results:
@@ -315,6 +320,7 @@ def report(results):
             print(f"- {r['name']}: {note}")
     print("- 出血は最強の1つだけが効く前提。「出血している時間」は入力値どおり")
     if enemy:
+        print("- 表の「—」は、入力が無いので計算していない項目")
         print("- 受けるダメージ increased（感電など）は、継続ダメージにも効く前提")
         print("- 回避中の攻撃不能時間は入っていない。絶対値は目安で、比較に使う")
     else:

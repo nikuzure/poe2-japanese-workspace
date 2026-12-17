@@ -1,0 +1,9 @@
+{
+  "eval_name": "necromantle-misspelled",
+  "prompt": "ネクロマンテルって胴鎧、英語だと何？ベース何だったか忘れた",
+  "assertions": [
+    "「ネクロマントル」の綴り違いの可能性に触れるか、Necromantleと特定している",
+    "英語名「Necromantle」を挙げている",
+    "ベースを「骨の装束」(Bone Raiment)と答えている"
+  ]
+}

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: penetration-or-shock
+expected_outcome: |
+  貫通20%のほうが伸びると答え、貫通は約+40%、感電は約+20%としている
+  両方なら約+68%（1,000→1,680）としている

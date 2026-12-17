@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: character-info-location
+expected_outcome: |
+  スキルの外に `poe2-character.md` を置くと答え、Claude Codeでの置き場所（~/.claude/ または作業フォルダ）を示している
+  スキルの外に置けば、スキルを入れ替えても消えないと説明している
+  アカウント名などの個人情報が入るので、共有や公開に注意するよう伝えている

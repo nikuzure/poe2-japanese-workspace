@@ -1,0 +1,9 @@
+{
+  "eval_name": "morior-invictus-en-to-ja",
+  "prompt": "Morior Invictus ってどういう日本語名になってる？胴装備だよね？",
+  "assertions": [
+    "日本語名として「不屈なる者として死す」を挙げている",
+    "ベースを「荘厳なレガリア」(Grand Regalia)と答えている",
+    "音訳風の別名(例:モリオル・インヴィクタス)を公式名として断定していない"
+  ]
+}

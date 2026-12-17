@@ -19,7 +19,7 @@
 - 1.0コア機構は6種: Breach、Delirium、Expedition、Ritual、Abyss、Incursion／Temple of Atziri（いずれも日本語名未確認）。各機構に専用タブレット、専用アトラスツリー、専用通貨、末端のピナクルボスがある。
 - ピナクルボス（日本語名は `glossary_bosses_areas_quests.md`。無いものは未確認）: Arbiter of Ash、Arbiter of Divinity、Xesht、The Raven Trickster、Kosis、The King in the Mists、The Bodach、Olroth、The Aberration、Vessel of Kulemak、Atziri、Zarokh、The Trialmaster。1.0リーグ末端に新規ピナクルが1体いるが、綴り（Sevira／Severa）は出典が割れ未確定。
 - ピナクルにはクエスト版（易しく試行無制限）と鍵で開く繰り返し版があり、死亡しても経験値を失わない。
-- Conquerors of Wraeclastリーグ: Varric（日本語名未確認）と拠点を築き3勢力から1つ選ぶ。指揮官に部隊とウェイストーンを渡すとマップ攻略を代行する （公式1.0.0パッチノート）。
+- Conquerors of Wraeclastリーグ: Varric（日本語名未確認）と拠点を築き3勢力から1つ選ぶ。指揮官に部隊とウェイストーンを渡すとマップ攻略を代行する（公式1.0.0パッチノート）。
 
 ### 11.3 経済とゴールドの使い道
 

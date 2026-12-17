@@ -28,22 +28,22 @@
 | グラディエイターズプロウェス（Gladiator's Prowess） | パリィ対象に当てて血肉の爆発を起こした | 敵をヘビースタンさせた |
 
 - 条件を満たさずに長押しした場合は通常のレディスタンスになる（サンドスカー:「長押しでレディ／サンドスタンス」）。
-- フレンジーチャージ消費は条件の代替になる。パリィもヘビースタンも取れない単体ボス戦では、チャージを1個払って上位スタンスに入るのが安定経路になる https://conquestcapped.com/guides/path-of-exile-2/charges/。
-- グラディエイターズプロウェスはフレンジーチャージ消費で両スタンスに同時に入れる、という記述がある https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-duelist-class-guide。両立時の各スキル効果がどう重なるかは未確認。
+- フレンジーチャージ消費は条件の代替になる。パリィもヘビースタンも取れない単体ボス戦では、チャージを1個払って上位スタンスに入るのが安定経路になる https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
+- グラディエイターズプロウェスはフレンジーチャージ消費で両スタンスに同時に入れる、という記述がある https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-duelist-class-guide 。両立時の各スキル効果がどう重なるかは未確認。
 - ⚠スタン狙い（Brink）は「そのスキル自体ではヘビースタンできない」ため、サンドスカーに付けるとヘビースタン経由のサンドスタンス移行を壊す可能性が高い。フレンジーチャージ消費の経路は残る。直接の相互作用情報は未確認で、ツールチップ文面からの推定。
 
 #### 構え版の例（スキルごとに違うことの確認用）
 
 - パーフォレイト（Perforate）: レディスタンスでは最初の2突きを飛ばしてドリル（最終打撃）を即座に放つ。ブラッドスタンスではドリルの各敵への初撃でブラッドノヴァ、サンドスタンスではサンドディスクが出る。ドリル自体とその出血は、構えによらず出る。
 - サイクロン（Cyclone）: ブラッド／サンドスタンスから使うと血の波／サンドディスクが数秒間出る。⚠持続は6秒（実キャラのツールチップ）と8秒（発売前映像のガイド）で食い違う。6秒の方が新しいが、ジェムレベルの差かもしれない。
-- スタンスを経由しない代替バフ: 血塗れ（Blood-Soaked）と砂まみれ（Sand-Ingrained）。対応スタンスにいない状態でスタンス効果を持つスキルを使うと、このバフを消費して「そのスタンスにいたこと」として扱われる https://vaal.tools/mechanics/。入手源としてサポートやユニーク剣が挙がっているが、入手源の網羅と持続は未確認。
+- スタンスを経由しない代替バフ: 血塗れ（Blood-Soaked）と砂まみれ（Sand-Ingrained）。対応スタンスにいない状態でスタンス効果を持つスキルを使うと、このバフを消費して「そのスタンスにいたこと」として扱われる https://vaal.tools/mechanics/ 。入手源としてサポートやユニーク剣が挙がっているが、入手源の網羅と持続は未確認。
 
 #### スタンス関連のパッシブ・サポート
 
 - 斬撃のスタンス（パッシブ Slicing Stance）: 構え状態（Readied）で使ったスキルの出血威力 +40%。
 - 斬撃のスタンス（サポート Cleaving Stance）: レディスタンスに入れるスキルをサポートし、そのスタンスから使うスキルの効果範囲が 25% 増加する。ティア3、コスト倍率 120%。⚠1.0で入手できるかは出典が割れる。PoE2DB はサポート原石Lv3から入手可とし、exiledb は入手不可の可能性が高いとする https://poe2db.tw/jp/Cleaving_Stance https://exiledb.com/gems/cleaving-stance 。ゲーム内のジェムカッティング画面（ティア3）か取引で確かめるまで、構成案に入れない。
   - パッシブとサポートが同名「斬撃のスタンス」なので、答えるときはどちらかを必ず明記する。
-- 防御のスタンス（Defensive Stance、サポート、ティア2）: レディスタンスに入るとガードを獲得する、という要約がある。ガード量の数値は未確認 https://outputlag.com/guides/path-of-exile-2-1-0-new-skills/。
+- 防御のスタンス（Defensive Stance、サポート、ティア2）: レディスタンスに入るとガードを獲得する、という要約がある。ガード量の数値は未確認 https://outputlag.com/guides/path-of-exile-2-1-0-new-skills/ 。
 
 #### 姿勢崩し（Broken Stance。敵側のデバフ）
 
@@ -81,7 +81,7 @@
 
 #### 共通ルール
 
-- 3種とも既定の最大数は3、持続は15秒。同種のチャージを新たに獲得すると全個数のタイマーが更新される（最大数で新規分が失われる場合も更新される）https://conquestcapped.com/guides/path-of-exile-2/charges/。最大数3はゲーム内の表示でも確認。⚠持続15秒は二次ガイド1件だけ。
+- 3種とも既定の最大数は3、持続は15秒。同種のチャージを新たに獲得すると全個数のタイマーが更新される（最大数で新規分が失われる場合も更新される）https://conquestcapped.com/guides/path-of-exile-2/charges/ 。最大数3はゲーム内の表示でも確認。⚠持続15秒は二次ガイド1件だけ。
 - ⚠チャージを消費するスキルを使っている間、その種のタイマーは止まる、という記述がある（二次ガイド1件だけ）。
 - 最大数はパッシブ・装備・アセンダンシーで増減できる。例: 緋炎の導管（Redflare Conduit）は最大パワーチャージ +3。
 - 「◯◯チャージを持っている間」の効果は個数比例とは限らない。チャージレギュレーション（Charge Regulation）はパワーチャージ所持中にクリティカル率 27〜30% 増加、フレンジーチャージ所持中にスキル速度 18〜19% 増加で、どちらも所持の有無で一度だけ効く（個数分重ならない）。
@@ -97,18 +97,18 @@
 
 出典: https://conquestcapped.com/guides/path-of-exile-2/charges/
 
-- Duelist 文脈の消費例: ブラッディドブレード／サンドスカー／グラディエイターズプロウェスはフレンジーチャージ1個消費で上位スタンス（§7.1）。エコーイングストライク（Echoing Strikes）とスライシングウィンド（Slicing Winds）はフレンジーチャージを全消費し、消費数で残像数／持続が伸びる https://conquestcapped.com/guides/path-of-exile-2/charges/。
-- 生成サポートの例: チャージ追加付与 I（Charge Profusion I）はチャージ生成時に 30% の確率で追加で1個生成する https://conquestcapped.com/guides/path-of-exile-2/charges/。
-- 消費を節約するサポートの例: チャージ温存（Perpetual Charge）は消費時に 25% の確率でチャージが減らない（効果は得る）https://conquestcapped.com/guides/path-of-exile-2/charges/。
+- Duelist 文脈の消費例: ブラッディドブレード／サンドスカー／グラディエイターズプロウェスはフレンジーチャージ1個消費で上位スタンス（§7.1）。エコーイングストライク（Echoing Strikes）とスライシングウィンド（Slicing Winds）はフレンジーチャージを全消費し、消費数で残像数／持続が伸びる https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
+- 生成サポートの例: チャージ追加付与 I（Charge Profusion I）はチャージ生成時に 30% の確率で追加で1個生成する https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
+- 消費を節約するサポートの例: チャージ温存（Perpetual Charge）は消費時に 25% の確率でチャージが減らない（効果は得る）https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
 
 ### 7.4 憤怒（Rage）
 
-- 憤怒1ごとにアタックダメージが 1% more。既定の最大は30（＝最大で 30% more）https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 https://mobalytics.gg/poe-2/guides/rage。
-- 憤怒の獲得も被ダメージもない状態が4秒続くと、0.2秒ごとに1ずつ失う（＝毎秒5）。獲得か被ダメージで喪失タイマーが止まる https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385。
-  - 旧仕様（2秒で喪失開始、0.1秒ごとに1＝毎秒10）のページも残っているので、古い記事の数値を使わない https://www.poe2wiki.net/index.php?title=Rage&oldid=47028。
-- ヒットによる憤怒獲得は0.5秒に1回まで（共有クールダウン）。近接ヒット時獲得などの修正値は合算されてからこの制限を受ける https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 https://mobalytics.gg/poe-2/guides/rage。
-- 「憤怒の効果 increased」系は憤怒バフ全体（固有の 1% more と「憤怒ごとに◯◯も付与」系の両方）に掛かる。例として Lv20 Berserk（バーサーク）の憤怒効果 59% 増加で、憤怒30が実効 47% more 相当になる計算が示されている https://mobalytics.gg/poe-2/guides/rage。⚠59%は二次ガイドの数値。
+- 憤怒1ごとにアタックダメージが 1% more。既定の最大は30（＝最大で 30% more。ゲーム内の画面でも最大30・喪失開始4秒・毎秒5を確認したが、修正込みの値かは未確認）https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 https://mobalytics.gg/poe-2/guides/rage 。
+- 憤怒の獲得も被ダメージもない状態が4秒続くと、0.2秒ごとに1ずつ失う（＝毎秒5）。獲得か被ダメージで喪失タイマーが止まる https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 。
+  - 旧仕様（2秒で喪失開始、0.1秒ごとに1＝毎秒10）のページも残っているので、古い記事の数値を使わない https://www.poe2wiki.net/index.php?title=Rage&oldid=47028 。
+- ヒットによる憤怒獲得は0.5秒に1回まで（共有クールダウン）。近接ヒット時獲得などの修正値は合算されてからこの制限を受ける https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 https://mobalytics.gg/poe-2/guides/rage 。
+- 「憤怒の効果 increased」系は憤怒バフ全体（固有の 1% more と「憤怒ごとに◯◯も付与」系の両方）に掛かる。例として Lv20 Berserk（バーサーク）の憤怒効果 59% 増加で、憤怒30が実効 47% more 相当になる計算が示されている https://mobalytics.gg/poe-2/guides/rage 。⚠59%は二次ガイドの数値。
 - 最大数はパッシブ等で増える。例: アンガーマネジメント（Anger Management）最大 +15（代わりに喪失開始が200%速い）、戦闘トランス状態（Battle Trance）最大 +8。プライマルハンガー（Primal Hunger、キーストーン）は最大憤怒 100% more、直近に憤怒を4消費するごとに毎秒1自動回復する代わりに、憤怒の固有効果がなくなる。
-- 憤怒はコストとしても消費される。例: Rampage（ランページ）は1.0で毎秒4憤怒消費（旧5）。ブラッドレイジ（Blood Rage、1.0新規）は現在の憤怒を全消費し、消費1ごとにフレンジーチャージ獲得の超過確率（Surpassing Chance）5% を得る https://conquestcapped.com/guides/path-of-exile-2/charges/。
-- 勇猛・ダークネスとは排他（§7.2）。。
-- サポートの憤怒 I〜III（Rage I〜III）は効果の数値が未確認。
+- 憤怒はコストとしても消費される。例: Rampage（ランページ）は1.0で毎秒4憤怒消費（旧5）。ブラッドレイジ（Blood Rage、1.0新規）は現在の憤怒を全消費し、消費1ごとにフレンジーチャージ獲得の超過確率（Surpassing Chance）5% を得る https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
+- 勇猛・ダークネスとは排他（§7.2）。
+- サポートの憤怒 I〜III（Rage I〜III）の効果は対訳表の要約を見る（⚠数値はゲーム内では未確認）。

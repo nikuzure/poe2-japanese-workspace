@@ -1,0 +1,9 @@
+{
+  "eval_name": "berek-respite-and-ullr",
+  "prompt": "ベレクの休息ってBerek's何だっけ？あと、ウルルの骨の英語名も教えて",
+  "assertions": [
+    "「ベレクの休息」の英語名として「Berek's Respite」を挙げている",
+    "ベースを「ツーストーンリング」(Two-Stone Ring)と答えている",
+    "「ウルルの骨」の英語名として「Bones of Ullr」を挙げている"
+  ]
+}

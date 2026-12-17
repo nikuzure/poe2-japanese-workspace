@@ -1,0 +1,9 @@
+{
+  "eval_name": "class-and-ailment-names",
+  "prompt": "英語の動画でDuelistがIgniteとElectrocuteとNecrotic Poisonの話をしてた。それぞれ日本語クライアントだと何て名前？",
+  "assertions": [
+    "Duelist はデュエリストだと答えている",
+    "Ignite は発火、Electrocute は麻痺だと答えている",
+    "Necrotic Poison は壊死毒だと答えている"
+  ]
+}
