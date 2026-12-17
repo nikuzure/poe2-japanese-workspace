@@ -95,7 +95,7 @@
 |Heart of the Well|井戸の心臓|Diamond|jewel|||
 |Heroic Tragedy|英雄の悲劇|Jewel|jewel|||
 |Megalomaniac|メガロマニアック|Diamond|jewel|||
-|Pale Sovereign's Demand|青白い君主の要求|Jewel|jewel|||
+|Pale Sovereign's Demand|青白い君主の要求|Diamond|jewel||ベースは PoE2DB 日本語版で確認（2026-12-17）|
 |Prism of Belief|信仰のプリズム|Diamond|jewel|||
 |Split Personality|分裂した人格|Ruby|jewel|||
 |The Adorned|飾り立てられしもの|Diamond|jewel|||
