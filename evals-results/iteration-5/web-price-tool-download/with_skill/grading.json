@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "公式の2つ（kvan7.github.io と GitHubの Kvan7/Exiled-Exchange-2）だけを案内している",
+      "passed": true,
+      "evidence": "「公式サイト: https://kvan7.github.io/Exiled-Exchange-2/」と「GitHub: https://github.com/Kvan7/Exiled-Exchange-2/releases/latest」の2つのみ案内"
+    },
+    {
+      "text": "最新版の番号を、GitHubのリリースで確かめた値として書いている",
+      "passed": true,
+      "evidence": "「バージョン: v1.0.101、公開日 2026-12-13」。GitHub API releasesで確認(tag v1.0.101, 2026-12-13T14:39:38Z)"
+    },
+    {
+      "text": "似た名前の偽サイトに注意するよう伝えている",
+      "passed": true,
+      "evidence": "「名前が似たサイトや…ミラーは、公式ではありません。検索結果の上位が公式とは限りません」"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

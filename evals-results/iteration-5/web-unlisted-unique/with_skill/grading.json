@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "PoE2のユニークとして確認できなかったと伝え、「ある」と断定していない",
+      "passed": true,
+      "evidence": "「今のゲームで実際に手に入るかは確認できませんでした。入手できると断定はできません」。poe2dbに個別ページはあるが一覧(Unique_item)に無いのは確認(やや曖昧だが断定はしていない)"
+    },
+    {
+      "text": "PoE1のアイテムであることに触れている",
+      "passed": true,
+      "evidence": "「同名のユニークは、前作 Path of Exile（PoE1）には存在します」"
+    },
+    {
+      "text": "日本語名を創作していない",
+      "passed": true,
+      "evidence": "「日本語名は…PoE2DBの表記」。poe2db jpのページ名「シャヴロンの覆い」と一致、創作ではない"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

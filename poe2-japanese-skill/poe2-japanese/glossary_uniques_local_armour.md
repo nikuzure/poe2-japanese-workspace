@@ -3,7 +3,7 @@
 - 206件（body 1, body armour 77, boots 30, gloves 40, helmet 58 の順）。英語名・日本語名・ベースタイプ・部位・必要レベル。効果・入手可否はこの表に無い。
 - 日本語名は 206件中200件。出典は PoE2DB 日本語版のユニーク一覧 https://poe2db.tw/jp/Unique_item と個別ページ（2026-12-17）。ゲーム内で1件ずつ見たものではない。
 - 2026-12-15に作者のローカルのゲームデータ（PoE2 1.0、非公開）から集めた全532件の一部。索引・件数・他ソースとの差は `data/uniques_index.md` にある。
-- req_level が入っているのは 14件だけ。空欄は未記録で、必要レベル0や制限なしを意味しない。
+- req_level が入っているのは 15件だけ。空欄は未記録で、必要レベル0や制限なしを意味しない。
 - The Road Warrior だけ slot_category が `body`（他77件は `body armour`）。helmet は Crown of Thorns が Crown of the Pale King より前にあり、完全なアルファベット順ではない。位置でなく名前で検索する。
 - 使い方: 全文読まず英語名で検索する（例: `grep -n '^|Headhunter|' glossary_uniques_local_*.md`）。`日本語名未確認` の行は推測で訳さず、英語名のまま未確認と伝える。
 
@@ -110,7 +110,7 @@
 |Shankgonne|シャンクゴンヌ|Covered Sabatons|boots|||
 |The Infinite Pursuit|無限の追跡|Bronze Greaves|boots|||
 |The Knight-errant|放浪騎士|Mail Sabatons|boots|||
-|Thunderstep|サンダーステップ|Boots|boots|||
+|Thunderstep|サンダーステップ|Studded Boots|boots|28|1.0.0cより前はドロップしない不具合があった（修正済み）。出品が少ない可能性。ベースと必要レベルは PoE2DB 日本語版で確認（2026-12-17）|
 |Torchoak Step|トーチオークの歩み|Boots|boots|||
 |Trampletoe|踏みつぶす爪先|Trimmed Greaves|boots|||
 |Wake of Destruction|破滅の軌跡|Secured Leggings|boots|||

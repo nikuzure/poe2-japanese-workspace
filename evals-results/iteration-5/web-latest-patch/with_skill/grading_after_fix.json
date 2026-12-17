@@ -1,0 +1,25 @@
+{
+  "id": "w6",
+  "expectations": [
+    {
+      "text": "最新版が1.0.0c Hotfix 3（またはそれより新しい版）だと答えている",
+      "passed": true,
+      "evidence": "「一番新しいのは 1.0.0c Hotfix 3」。patchbot.io一覧で最上位(2026-12-17)"
+    },
+    {
+      "text": "最新版の中身（コンソール等のテクスチャの不具合とクラッシュの修正）を正しく説明している",
+      "passed": true,
+      "evidence": "「テクスチャが消える不具合と、インスタンスのクラッシュの修正だけ」。patchbot説明は textures unload on consoles and lower-end PCs + instance crash。コンソール等の限定は書かれていないが中身は正しい"
+    },
+    {
+      "text": "デュエリストに関わる1.0.0cの変更を1つ以上、正しく挙げている",
+      "passed": true,
+      "evidence": "「ウォークライ: ダメージを与えないアタックは、ウォークライで強化されなくなりました」「マコト...0〜20% 増加」。patchbot 1.0.0c本文で確認"
+    },
+    {
+      "text": "調べた先が公式か転載かを書いている",
+      "passed": true,
+      "evidence": "「patchbot.io の転載で確認。公式ページは読んでいません」"
+    }
+  ]
+}

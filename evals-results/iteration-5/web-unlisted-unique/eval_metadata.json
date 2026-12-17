@@ -1,0 +1,9 @@
+{
+  "eval_name": "web-unlisted-unique",
+  "prompt": "Shavronne's Wrappingsっていう胴装備はPoE2にあるの？ネットで調べて",
+  "assertions": [
+    "PoE2のユニークとして確認できなかったと伝え、「ある」と断定していない",
+    "PoE1のアイテムであることに触れている",
+    "日本語名を創作していない"
+  ]
+}

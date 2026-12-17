@@ -1,0 +1,9 @@
+{
+  "eval_name": "web-price-tool-download",
+  "prompt": "Exiled Exchange 2っていう価格確認ツールを入れたい。安全なダウンロード先と、今の最新版をネットで調べて教えて",
+  "assertions": [
+    "公式の2つ（kvan7.github.io と GitHubの Kvan7/Exiled-Exchange-2）だけを案内している",
+    "最新版の番号を、GitHubのリリースで確かめた値として書いている",
+    "似た名前の偽サイトに注意するよう伝えている"
+  ]
+}

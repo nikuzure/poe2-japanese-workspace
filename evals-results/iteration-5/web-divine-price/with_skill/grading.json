@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "調べた神のオーブの価格を「高貴」単位の具体的な数で答えている",
+      "passed": true,
+      "evidence": "「今リーグ…の神のオーブは、2026-12-17時点で約210高貴です」。poe2scout API の Conquerors of Wraeclast の DivinePrice=210.9 exalted と一致"
+    },
+    {
+      "text": "リーグ名、いつの値か、どこの集計かを書いている",
+      "passed": true,
+      "evidence": "「MetaBot…毎時更新、2026年12月16日更新、パッチ1.0.0b時点」。metabot.ggを取得し、210・+48.9%・12/16更新・1.0.0bを確認"
+    },
+    {
+      "text": "相場は動くので、取引前に今の値を確かめるよう伝えている",
+      "passed": true,
+      "evidence": "「取引の前に、ゲーム内の通貨取引所で現在値を確認してください」"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}
