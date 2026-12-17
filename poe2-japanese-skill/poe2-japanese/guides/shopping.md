@@ -13,6 +13,9 @@
 - **相場を読める場所**（2026-12-17 に、ブラウザなしで読めることを確認。単位は高貴か神かを必ず見る）
   - poe2scout の公開API。`https://poe2scout.com` の画面はプログラムで表示されるため、ブラウザなしでは価格が読めない
     - 神のオーブ: `https://api.poe2scout.com/poe2/Leagues` の、今のリーグの `DivinePrice`（1神が何高貴か）
+    - 通貨・ルーン・エッセンスなど: `https://api.poe2scout.com/poe2/Leagues/<リーグ名>/Currencies/ByCategory?category=<runes など>&perPage=250&referenceCurrency=exalted`
+      で一覧を取り、`Text`（英語名）の `CurrentPrice`（高貴）を読む。category は currency、runes、essences など
+      （下の一覧の `CurrencyCategories`）。`&search=` は英語名の全部が一致したときだけ出るので、0件でも一覧を見る
     - ユニーク: `https://api.poe2scout.com/poe2/Leagues/<リーグ名>/Uniques/ByCategory?category=accessory&search=<英語名>&referenceCurrency=exalted`
       の `CurrentPrice`（高貴）と `PriceLogs`（日ごとの値動き）。category は部位で変わる
       （一覧は `.../Leagues/<リーグ名>/Items/Categories`）。0件なら「相場のデータが無い」であって、存在しない・無価値ではない。リーグ名の空白は `%20` にする
