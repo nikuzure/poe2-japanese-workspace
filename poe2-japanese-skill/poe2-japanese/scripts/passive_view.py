@@ -8,6 +8,7 @@
 例: python scripts/passive_view.py char.json --data tree_data
     python scripts/passive_view.py char.json --data tree_data --near 8 --find 毒
     python scripts/passive_view.py char.json --data tree_data --only near
+    python scripts/passive_view.py char.json --data tree_data --history tree_history --only diff   # 前回からの変化だけ
 
 データの取り方と入力の書き方は guides/passive_respec.md。
 """
@@ -228,12 +229,83 @@ def load_character(path):
     main = ids("passiveSelection") or ids("passives")
     if not main:
         raise InputError("passiveSelection（poe.ninja の形）か passives（tree_build.json の形）を書いてください")
-    return {
-        "class": raw["class"], "level": raw.get("level"),
+    ch = {
+        "class": raw["class"], "level": raw.get("level"), "updated": raw.get("updatedUtc"),
         "main": main, "set1": ids("passiveSelectionSet1"), "set2": ids("passiveSelectionSet2"),
         "choices": {str(k): v for k, v in (raw.get("passiveSkillOverrides") or {}).items()},
         "counts": raw.get("passiveCounts"),
     }
+    check = raw.get("check")
+    if check:  # ページで作った検査用の数値と合うか。合わなければ保存の途中で中身が変わっている
+        every = ch["main"] + ch["set1"] + ch["set2"]
+        now = {"count": len(every), "sum": sum(int(i) for i in every),
+               "overrides": len(ch["choices"]), "overrideSum": sum(int(k) for k in ch["choices"])}
+        wrong = [k for k in now if k in check and check[k] != now[k]]
+        if wrong:
+            raise InputError(f"{path} の中身が、ページで作ったときと合いません（{', '.join(wrong)}）。"
+                             "書き写さずに、ページで作った文字列をそのまま保存し直してください")
+    return ch
+
+
+# ---------- 前回との差 ----------
+
+def snapshot_key(ch):
+    return (sorted(ch["main"], key=int), sorted(ch["set1"], key=int), sorted(ch["set2"], key=int),
+            sorted(ch["choices"].items()))
+
+
+def history(path, ch, folder):
+    """今と違う一番新しい記録を前回として返す。一番新しい記録と今が違えば、今回を保存する。"""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    prev, latest_same = None, None
+    for f in sorted(folder.glob("*.json"), reverse=True):
+        try:
+            old = load_character(f)
+        except (InputError, OSError, json.JSONDecodeError, KeyError):
+            continue
+        if snapshot_key(old) != snapshot_key(ch):
+            prev = (f.name, old)
+            break
+        if latest_same is None:
+            latest_same = f.name
+    if latest_same is None:
+        import datetime
+        stamp = re.sub(r"[^0-9]", "", ch["updated"] or "")[:14] or datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+        name = f"{stamp}_lv{ch['level'] or 0}.json"
+        if not (folder / name).exists():
+            (folder / name).write_text(Path(path).read_text(encoding="utf-8-sig"), encoding="utf-8")
+    return prev
+
+
+def show_diff(tree, text, ch, prev):
+    print("# 前回からの変化")
+    if prev is None:
+        print("今と違う記録がまだありません（今回の分は記録してある）。次に変わったとき、変わった所だけを出します")
+        return
+    name, old = prev
+    print(f"前回: {name}" + (f"（レベル {old['level']} → {ch['level']}）" if old["level"] != ch["level"] else ""))
+    changed = False
+    for key, label in (("main", "本体"), ("set1", "武器セットI"), ("set2", "武器セットII")):
+        now, before = set(ch[key]), set(old[key])
+        for sign, ids in (("＋取った", now - before), ("－外した", before - now)):
+            for i in sorted(ids, key=int):
+                changed = True
+                if i not in tree.all:
+                    print(f"{sign}（{label}）: [{i}]（ツリーのデータに無いID）")
+                    continue
+                choice = (ch if sign.startswith("＋") else old)["choices"].get(i)
+                n = tree.view(i, choice)
+                kind = "アセンダンシー" if n.get("ascendancyName") else \
+                    {"keystone": "キーストーン", "notable": "ノータブル", "jewel": "ジュエルソケット", "small": "小ノード"}[tree.kind(n)]
+                print(f"{sign}（{label}・{kind}）" + node_line(tree, text, i, n)[1:])
+    for i in sorted(set(ch["choices"]) & set(old["choices"]), key=int):
+        if ch["choices"][i] != old["choices"][i] and i in tree.all:
+            changed = True
+            a, b = tree.view(i, old["choices"][i])["name"], tree.view(i, ch["choices"][i])["name"]
+            print(f"＊選び直し: [{i}] {tree.ja(a)} → {tree.ja(b)}")
+    if not changed:
+        print("変化なし")
 
 
 # ---------- 出力 ----------
@@ -396,12 +468,16 @@ def main():
     ap.add_argument("--near", type=int, default=6, help="候補を探す点数（既定 6）")
     ap.add_argument("--find", help="候補をこの言葉で絞る。日本語名・英語名・効果文・効果IDのどれかに含むもの（空白区切りで AND）")
     ap.add_argument("--limit", type=int, default=60, help="候補を出す最大件数（既定 60）")
-    ap.add_argument("--only", choices=["now", "near"], help="片方だけ出す")
+    ap.add_argument("--only", choices=["now", "near", "diff"], help="1つだけ出す（diff は前回からの変化だけ。--history が要る）")
+    ap.add_argument("--history", help="記録を貯めるフォルダ。前回からの変化を先頭に出し、変わっていれば今回を保存する")
     args = ap.parse_args()
+    if args.only == "diff" and not args.history:
+        ap.error("--only diff には --history が要ります")
     try:
         tree_data, names, ja, en = load_data(args.data)
         ch = load_character(args.character)
         tree = Tree(tree_data, names, ch["class"])
+        prev = history(args.character, ch, args.history) if args.history else None
     except (InputError, OSError, json.JSONDecodeError, KeyError) as e:
         print(f"入力エラー: {e}", file=sys.stderr)
         return 1
@@ -410,6 +486,11 @@ def main():
     if not ja:
         print("注意: 日本語の効果文のデータが無いので、英語か効果IDで出します")
     text = Text(ja, en)
+    if args.history and args.only in (None, "diff"):
+        show_diff(tree, text, ch, prev)
+        print()
+    if args.only == "diff":
+        return 0
     if args.only != "near":
         show_current(tree, text, ch)
     if args.only != "now":

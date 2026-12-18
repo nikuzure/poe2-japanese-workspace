@@ -21,27 +21,47 @@ URL の一覧は、ページで `performance.getEntriesByType('resource')` を�
 - ツリー本体（`classes` と `nodes` と `attributeChoices` があるもの）は、passive_opt.py の `--tree` にもそのまま使える
 - スキルの中には置かない（他サイトのデータなので配らない）。パッチが変わったら取り直す
 
-### 2. キャラのパッシブを書く
+### 2. キャラのパッシブを保存する（書き写さない）
 
-キャラ情報の poe.ninja のキャラページを開いて更新すると、ページは `https://poe.ninja/api/protected/.../character?account=...` を読み込む。
-そのページで同じ URL を `fetch` して、次の項目だけを JSON ファイル（例: `char.json`）に書き写す。アカウント名は書かない。
+キャラ情報の poe.ninja のキャラページを開き、必要なら更新する（`SKILL.md` の「今の状態の取得」）。
+そのページで次のコードを**そのまま**実行する。保存用の中身が、1行の文字列で返ってくる。
 
+```js
+const u = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.includes('/character?')).pop();
+const d = await fetch(u).then(r => r.json());
+const ids = [...d.passiveSelection, ...d.passiveSelectionSet1, ...d.passiveSelectionSet2];
+const ov = d.passiveSkillOverrides || {};
+JSON.stringify({class: d.class, level: d.level, updatedUtc: d.updatedUtc,
+  passiveSelection: d.passiveSelection, passiveSelectionSet1: d.passiveSelectionSet1, passiveSelectionSet2: d.passiveSelectionSet2,
+  passiveSkillOverrides: ov, passiveCounts: d.passiveCounts,
+  check: {count: ids.length, sum: ids.reduce((a, b) => a + b, 0),
+          overrides: Object.keys(ov).length, overrideSum: Object.keys(ov).reduce((a, b) => a + Number(b), 0)}})
 ```
-{"class": "...", "level": 0,
- "passiveSelection": [...], "passiveSelectionSet1": [...], "passiveSelectionSet2": [...],
- "passiveSkillOverrides": {...}, "passiveCounts": {...}}
-```
 
-- `class` はアセンダンシー名（例: Acolyte of Chayula）でよい。`passiveSkillOverrides` は能力値ノードで選んだ能力値と、アセンダンシーの選択式ノード
+- 返ってきた文字列を、**1文字も変えずに**ファイル（例: `char.json`）に保存する。並べ直したり、項目を選んだり、整形したりしない
+- アカウント名は入らない。ファイルは作業フォルダに置き、スキルの中には置かない
+- `check` は写し間違いを見つけるための数値。合わなければ passive_view.py が止まるので、もう一度ページで作って保存し直す
+- `u` が見つからない（エラーになる）ときは、ページを再読み込みしてからもう一度実行する
+- `updatedUtc` は poe.ninja がキャラを最後に取り直した日時。レベルと一緒に答えに書く
+- クリップボードを使う方法は、ページにフォーカスが無いと拒否されて使えない。ファイルのダウンロードは毎回許可が要るので使わない
+- `class` はアセンダンシー名（例: Acolyte of Chayula）。`passiveSkillOverrides` は、能力値ノードで選んだ能力値と、アセンダンシーの選択式ノード
 - passive_opt.py 用の `tree_build.json`（`class` と `passives`）もそのまま読める。ただし武器セットの区別と能力値の選択は出ない
 
 ### 3. 実行して読む
 
+**`--history` を毎回付ける。** 記録用のフォルダ（例: 作業フォルダの `tree_history/`）に取得のたびの状態が貯まり、
+前回から変わった所が先頭に出る。2回目からは、まず変わった所だけを読めば足りる。
+
 ```
-python scripts/passive_view.py char.json --data tree_data                 # 取得済みの一覧と、6点以内の候補
-python scripts/passive_view.py char.json --data tree_data --only near --near 8 --find 毒   # 8点以内で「毒」を含む候補
+python scripts/passive_view.py char.json --data tree_data --history tree_history              # 前回からの変化、取得済みの一覧、6点以内の候補
+python scripts/passive_view.py char.json --data tree_data --history tree_history --only diff  # 前回からの変化だけ
+python scripts/passive_view.py char.json --data tree_data --only near --near 8 --find 毒      # 8点以内で「毒」を含む候補
 ```
 
+- 「前回からの変化」は、今と違う一番新しい記録と比べる。取ったノード、外したノード、能力値の選び直しを効果文つきで出す。
+  同じ状態で何度実行しても、記録は増えない
+- 前回の後に何を取ったかをユーザーが話していれば、その話と合っているかをここで確かめる
+- 記録のフォルダにはキャラの状態が入る。スキルの中には置かず、配らない
 - 出るもの: キーストーン、ノータブル、ジュエルソケット、アセンダンシー（武器セットI/II の分は印つき）、能力値ノードの内訳、
   小ノードの名前ごとの合計、効果の合計。続けて、あと N 点で取れるノード（点数、道の途中で一緒に取れる効果、道順）と、
   取っていないアセンダンシーのノータブル
