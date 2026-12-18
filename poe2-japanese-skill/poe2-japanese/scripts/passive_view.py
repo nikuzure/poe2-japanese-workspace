@@ -197,6 +197,7 @@ class Tree:
 
     def reach(self, sources, allowed, depth):
         """取得済みから何点で届くか。キーストーンと他クラスの開始地点は通り抜けない。"""
+        sources = sorted(sources, key=int)  # 同じ点数の道が複数あっても、毎回同じ道を出す
         dist, prev, queue = {i: 0 for i in sources}, {}, deque(sources)
         while queue:
             i = queue.popleft()
@@ -237,8 +238,8 @@ def pob_xml(text):
         raw = base64.b64decode(code.replace("-", "+").replace("_", "/") + "=" * (-len(code) % 4))
         return zlib.decompress(raw).decode("utf-8")
     except (ValueError, zlib.error) as e:
-        raise InputError("PoB2 のビルドコードとして読めません。途中で欠けたか、1文字でも変わると読めなくなります。"
-                         f"PoB2 でコピーし直してください（{e.__class__.__name__}）")
+        raise InputError("PoB コードとして読めません。途中で欠けたか、1文字でも変わると読めなくなります。"
+                         f"poe.ninja のページで取り直すか、コピーし直してください（{e.__class__.__name__}）")
 
 
 def load_pob(text, tree_data):
@@ -261,12 +262,16 @@ def load_pob(text, tree_data):
     if not cls:
         raise InputError("PoB2 のビルドにクラスが入っていません")
     nodes = [i for i in re.findall(r"\d+", spec.get("nodes", ""))]
-    sets = {n: [] for n in ("1", "2")}
+    sets, extra = {n: [] for n in ("1", "2")}, []
     for el in spec:
         m = re.fullmatch(r"WeaponSet(\d)", el.tag)
         if m and m.group(1) in sets:
             sets[m.group(1)] += re.findall(r"\d+", el.get("nodes", ""))
-    in_set = set(sets["1"]) | set(sets["2"])
+        elif m:
+            extra += re.findall(r"\d+", el.get("nodes", ""))
+    if extra:  # 3つ目以降の武器セット（万芸の達人など）は、本体に混ぜず一覧から外す
+        print(f"注意: 3つ目以降の武器セットのノード（{', '.join(extra)}）は、この一覧に入れていません")
+    in_set = set(sets["1"]) | set(sets["2"]) | set(extra)
     # 能力値ノードの選択と、選択式ノード（アセンダンシーなど）の選択
     attrs = tree_data.get("attributeChoices", {}).values()
     def attr_id(name):
@@ -307,9 +312,20 @@ def load_pob(text, tree_data):
 
 
 def load_character(path, tree_data=None):
-    text = Path(path).read_text(encoding="utf-8-sig")
-    if text.lstrip().startswith("{"):
+    text = Path(path).read_text(encoding="utf-8-sig").strip()
+    if text.startswith('"'):  # ブラウザの道具が返した文字列を、引用符ごと保存したもの
+        try:
+            text = json.loads(text).strip()
+        except json.JSONDecodeError as e:
+            raise InputError(f"{path} の中身が途中で欠けているか、変わっています。ページで取り直してください（{e}）")
+    if text.startswith("{"):
         raw = json.loads(text)
+        if "pathOfBuildingExport" in raw:  # poe.ninja のページで取った PoB コード（更新日時つき）
+            if tree_data is None:
+                raise InputError(f"{path} の PoB コードを読むには、ツリーのデータが要ります")
+            pob = load_pob(raw["pathOfBuildingExport"], tree_data)
+            pob.update(updatedUtc=raw.get("updatedUtc"), source="poe.ninja（PoB コード）")
+            raw = pob
     else:
         if tree_data is None:
             raise InputError(f"{path} は JSON ではありません")

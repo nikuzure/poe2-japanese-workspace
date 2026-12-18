@@ -36,7 +36,10 @@ FIELDS = {
     "bleed_uptime": (100, 0, 100, "敵が出血している時間の割合%。敵あり型では書いたときだけ出血を計算する"),
     "blood_loss_from_hit": (0, 0, 100, "物理ヒットが失血として溜まる割合%"),
     "blood_loss_consume": (0, 0, None, "失血の消費で与える追加ライフ損失%"),
-    "consume_dps_cap": (None, 0, None, "失血消費DPSの上限（例: 敵の最大ライフ×10%/秒）。分からなければ項目ごと書かない"),
+    "consume_dps_cap": (None, 0, None, "失血消費DPSの上限（例: 敵の最大ライフ×10%/秒）。enemy_life を書いたときは書かなくてよい"),
+    "enemy_life": (None, 1, None, "敵の最大ライフ。書くと倒すまでを追って計算する（失血は欠けたライフを超えて溜まらない）"),
+    "consume_interval": (None, 0.1, None, "失血を消費する間隔（秒。クールダウンや使う頻度）。enemy_life と失血消費を書くときは必須"),
+    "consume_cap_pct": (10, 0, None, "失血消費のライフ損失の上限（敵の最大ライフの%/秒。レンディングダッシュは10）"),
     "other_dps": (0, 0, None, "ヘラルド爆発など、別に見積もったDPS"),
 }
 # 敵あり型だけで使う項目
@@ -63,6 +66,7 @@ GROUPS = {
                **{f"{t}_res": (0, -200, 90, f"{n}耐性%（曝露・呪いを引いた後の値）") for t, n in TYPES.items() if t != "phys"},
                "damage_taken_inc": (0, -100, None, "受けるダメージ increased の合計%（感電=20など）"),
                "phys_hit_taken_inc": (0, -100, None, "受ける物理ヒット increased の合計%（完全アーマー破壊=25など）"),
+               "phys_taken_inc": (0, -100, None, "受ける物理ダメージ increased の合計%。ヒットと出血の両方に効く（Open Wound など）"),
                "dot_taken_inc": (0, -100, None, "受ける継続ダメージ increased の合計%（衰弱=1つ5など）"),
                "ailment_threshold": (None, 1, None, "元素系状態異常閾値。書くと可燃性の目安を出す")},
               "敵の値。書かない項目は0"),
@@ -157,14 +161,65 @@ def bleed_dps(phys_avg, v, more, uptime):
             * more * (1 + v["double_share"] / 100) * uptime / 100)
 
 
-def consume_dps(bleed, phys_dps, v, notes):
-    consume = (bleed + phys_dps * v["blood_loss_from_hit"] / 100) * v["blood_loss_consume"] / 100
+FIGHT_STEP = 0.02     # 秒
+FIGHT_LIMIT = 600     # 秒。これより長い戦いは打ち切る
+
+
+def fight(name, v, steady_dps, pool_rate, notes):
+    """敵の最大ライフから倒すまでを追う。失血消費の平均DPSと討伐秒数を返す。
+
+    失血は欠けたライフを超えて溜まらない。消費は consume_interval ごとに全部消費し、
+    消費量 × blood_loss_consume% をライフ損失として、上限（最大ライフの consume_cap_pct%/秒）の速さで与える。
+    """
+    life = v["enemy_life"]
+    consuming = pool_rate > 0 and v["blood_loss_consume"] > 0
+    if consuming and v["consume_interval"] is None:
+        raise InputError(f"{name}: enemy_life と失血消費を書くときは consume_interval（消費する間隔の秒数）も書いてください")
+    cap = life * v["consume_cap_pct"] / 100
+    if v["consume_dps_cap"] is not None:
+        cap = min(cap, v["consume_dps_cap"])
+    if consuming and cap <= 0:
+        consuming = False
+    hp, pool, pending, lost, t, step = life, 0.0, 0.0, 0.0, 0.0, 0
+    next_consume = v["consume_interval"] or 0
+    while hp > 0 and t < FIGHT_LIMIT:
+        if not consuming:
+            t = min(FIGHT_LIMIT, life / steady_dps) if steady_dps else FIGHT_LIMIT
+            hp = life - steady_dps * t
+            break
+        step += 1
+        t = step * FIGHT_STEP
+        hp -= steady_dps * FIGHT_STEP
+        pool = min(pool + pool_rate * FIGHT_STEP, max(0.0, life - hp))
+        if t >= next_consume - 1e-9:
+            pending += pool * v["blood_loss_consume"] / 100
+            pool = 0.0
+            next_consume += v["consume_interval"]
+        loss = min(pending, cap * FIGHT_STEP, max(0.0, hp))
+        pending -= loss
+        hp -= loss
+        lost += loss
+    if hp > 1e-6:
+        notes.append(f"{FIGHT_LIMIT}秒で倒しきれない（残りライフ {hp / life * 100:.1f}%）。平均は{FIGHT_LIMIT}秒までの値")
+    return (lost / t if t else 0.0), t
+
+
+def consume_dps(name, bleed, phys_dps, v, notes, steady_dps):
+    """失血消費DPSと討伐秒数（enemy_life が無ければ None）を返す。"""
+    pool_rate = bleed + phys_dps * v["blood_loss_from_hit"] / 100
+    if v["enemy_life"] is not None:
+        consume, seconds = fight(name, v, steady_dps, pool_rate, notes)
+        if consume:
+            unlimited = pool_rate * v["blood_loss_consume"] / 100
+            notes.append(f"失血消費は倒すまでの平均（溜まり始めは欠けたライフが少ない。上限を考えない見積もりは {unlimited:,.1f}）")
+        return consume, seconds
+    consume = pool_rate * v["blood_loss_consume"] / 100
     if v["consume_dps_cap"] is not None and consume > v["consume_dps_cap"]:
         consume = v["consume_dps_cap"]
         notes.append("失血消費は上限で頭打ち")
     elif consume and v["consume_dps_cap"] is None:
-        notes.append("失血消費は上限なしの推定（実際はこれ以下）")
-    return consume
+        notes.append("失血消費は上限なしの推定（実際はこれ以下。enemy_life を書くと欠けたライフの上限も入る）")
+    return consume, None
 
 
 def calculate(build):
@@ -207,9 +262,9 @@ def calculate(build):
     elif mult["hit_more"] != 1:
         notes.append("ヒットの増減が出血の元に効かない前提")
     bleed = bleed_dps(phys_avg, v, mult["bleed_more"], v["bleed_uptime"])
-    consume = consume_dps(bleed, phys_dps, v, notes)
+    consume, seconds = consume_dps(name, bleed, phys_dps, v, notes, hit + bleed + v["other_dps"])
     return {"name": name, "hit": hit, "bleed": bleed, "consume": consume, "other": v["other_dps"],
-            "total": hit + bleed + consume + v["other_dps"], "notes": notes, "enemy": False}
+            "total": hit + bleed + consume + v["other_dps"], "seconds": seconds, "notes": notes, "enemy": False}
 
 
 def calculate_enemy(name, build, v, mult, affects):
@@ -246,7 +301,8 @@ def calculate_enemy(name, build, v, mult, affects):
     taken = {}
     for t in TYPES:
         if t == "phys":
-            taken[t] = (1 - armour_cut) * (1 + (enemy["damage_taken_inc"] + enemy["phys_hit_taken_inc"]) / 100)
+            taken[t] = (1 - armour_cut) * (1 + (enemy["damage_taken_inc"] + enemy["phys_hit_taken_inc"]
+                                                + enemy["phys_taken_inc"]) / 100)
         else:
             res = enemy[t + "_res"]
             taken[t] = (1 - max(min(res, 0), res - pen[t]) / 100) * (1 + enemy["damage_taken_inc"] / 100)
@@ -261,7 +317,10 @@ def calculate_enemy(name, build, v, mult, affects):
     dot_inc = 1 + (enemy["damage_taken_inc"] + enemy["dot_taken_inc"]) / 100
     bleed = ignite = poison = None  # None は「計算していない」
     if "bleed_uptime" in build:
-        bleed = bleed_dps(source["phys"], v, mult["bleed_more"], v["bleed_uptime"]) * dot_inc
+        bleed = (bleed_dps(source["phys"], v, mult["bleed_more"], v["bleed_uptime"])
+                 * (1 + (enemy["damage_taken_inc"] + enemy["dot_taken_inc"] + enemy["phys_taken_inc"]) / 100))
+        if enemy["phys_taken_inc"]:
+            notes.append("受ける物理ダメージ increased はヒットと出血に効かせ、失血消費のライフ損失には効かせていない（未確認）")
     elif hits["phys"]:
         notes.append("出血は計算していない（計算するなら bleed_uptime を書く）")
     if v["ignite_uptime"] is not None:
@@ -290,9 +349,9 @@ def calculate_enemy(name, build, v, mult, affects):
     if v["blood_loss_from_hit"] and v["blood_loss_consume"]:
         notes.append("失血は、敵の軽減後の物理ヒットから溜まる前提（軽減前か後かは未確認）")
     dots = (bleed or 0) + (ignite or 0) + (poison or 0)
-    consume = consume_dps(bleed or 0, by_type["phys"], v, notes)
+    consume, seconds = consume_dps(name, bleed or 0, by_type["phys"], v, notes, hit + dots + v["other_dps"])
     return {"name": name, "hit": hit, "bleed": bleed, "ignite": ignite, "poison": poison, "consume": consume,
-            "other": v["other_dps"], "total": hit + dots + consume + v["other_dps"],
+            "other": v["other_dps"], "total": hit + dots + consume + v["other_dps"], "seconds": seconds,
             "notes": notes, "enemy": True}
 
 
@@ -309,6 +368,8 @@ def report(results):
     print(f"基準: {first['name']}\n")
     columns = [("ヒット", "hit"), ("出血", "bleed")] + ([("発火", "ignite"), ("毒", "poison")] if enemy else [])
     columns += [("失血消費", "consume"), ("その他", "other"), ("実効DPS", "total")]
+    if any(r["seconds"] is not None for r in results):
+        columns.append(("倒す秒数", "seconds"))
     print("| 構成 | " + " | ".join(c for c, _ in columns) + " | 基準との差 | ヒットだけの差 |")
     print("|---|" + "---:|" * (len(columns) + 2))
     for r in results:

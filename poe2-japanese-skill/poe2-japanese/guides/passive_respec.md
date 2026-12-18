@@ -21,91 +21,58 @@ URL の一覧は、ページで `performance.getEntriesByType('resource')` を�
 - ツリー本体（`classes` と `nodes` と `attributeChoices` があるもの）は、passive_opt.py の `--tree` にもそのまま使える
 - スキルの中には置かない（他サイトのデータなので配らない）。パッチが変わったら取り直す
 
-### 2. キャラのパッシブを保存する（書き写さない）
+### 2. キャラのパッシブを保存する
 
-取得元は次の順に試す。poe.ninja は取り直しが遅れたり止まったりして、取ったばかりのパッシブが出ないことがある。
+poe.ninja のキャラページにある **Path of Building のコード（PoB コード）** を使う。取得済みのノード、武器セット、
+能力値ノードで選んだ能力値、アセンダンシーの選択式ノードが全部入っている。
 
-1. **PoB2（Path of Building 2）**: ゲームのサーバーから今のキャラを読み込める（下の「2-A」）
-2. **poe.ninja**: PoB2 が無い・使えないとき（下の「2-B」）
-3. **ツリーのスクショ**: どちらも取れないとき。読み取りの間違いが多いので、仮の答えだと書く
+- 先に、キャラ情報の poe.ninja のキャラページを開き、更新する（`SKILL.md` の「今の状態の取得」）。
+  poe.ninja が古いままだと、取ったばかりのパッシブは出ない。「Last fetched」が、ユーザーがパッシブを取った後になっているか確かめる
+- 公式サイトの `character-window/get-passive-skills` は PoE2 のキャラを返さない（ログインしていても空か「Resource Not Found」）。使わない
+- PoB2 のアプリでの読み込みは、AI からは使えないことがある（画面の無い版では公式サイトにつなげない）。使わない
+- どれも取れないときだけ、ツリーのスクショを頼む。読み取りの間違いが多いので、仮の答えだと書く
 
-公式サイトの `character-window/get-passive-skills` は PoE2 のキャラを返さない（試して確認済み。ログインしていても空か「Resource Not Found」）。使わない。
+自分にできることで、次の「ブラウザでページを開ける AI」か「それ以外の AI」かを選ぶ。
 
-#### 2-A. PoB2 から
+#### 2-A. ブラウザでページを開ける AI
 
-PoB2 はパソコンのアプリ（無料）。公式の配布元:
+更新したキャラページで、次のコードを**そのまま**実行する。保存用の中身が、1つの文字列で返ってくる。
 
-- 公式サイト: https://pathofbuilding.community/
-- ダウンロード（最新版）: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest
-  （`PathOfBuildingCommunity-PoE2-Setup.exe` がインストール版）
+```js
+const u = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.includes('/model/')).pop();
+const m = u ? (await fetch(u).then(r => r.json())).charModel : {};
+const box = [...document.querySelectorAll('input')].find(i => /^eN/.test(i.value || ''));
+const code = m.pathOfBuildingExport || (box && box.value);
+if (!code) throw new Error('PoB コードが見つかりません');
+JSON.stringify({updatedUtc: m.updatedUtc || null, level: m.level || null, pathOfBuildingExport: code})
+```
 
-**自動では同期しない。パッシブを取ったら、毎回読み込み直す。** 公式の取得口が止まっている時期は PoB2 も読み込めない。そのときは 2-B、だめならスクショ。
+- 返ってきた文字列を、**1文字も変えずに**ファイル（例: `char.json`）に保存する。前後の `"` や `\"` が付いていれば、付いたまま保存してよい。
+  並べ直したり、整形したり、一部だけ選んだりしない
+- コードは長い（数千文字）。1文字でも欠けたり変わったりすれば、passive_view.py が「読めません」と言って止まる。
+  そのときは、もう一度ページで実行して保存し直す。止まらずに読めたなら、写し間違いは無い
+- 「PoB コードが見つかりません」になるときは、ページを再読み込みしてからもう一度実行する
+- `updatedUtc` は poe.ninja がキャラを最後に取り直した日時。レベルと一緒に答えに書く
+- アカウント名は入らない。ファイルは作業フォルダに置き、スキルの中には置かない
+- クリップボードを使う方法は、ページにフォーカスが無いと拒否されて使えない。ファイルのダウンロードは毎回許可が要るので使わない
 
-PoB2 の画面は英語。ボタン名は英語のまま書く。
+#### 2-B. それ以外の AI（ブラウザを使えない、またはチャットだけ）
 
-自分にできることで、次の「操作できる AI」か「それ以外の AI」かを選ぶ。
+ユーザーに PoB コードを頼む。頼むときは次をそのまま伝える。
 
-##### 操作できる AI（パソコンでコマンドを実行でき、画面も操作できる）
-
-インストールから読み込みまで、自分でする。ユーザーにコードの貼り付けを頼まない。
-
-1. **入っているか確かめる**: ドキュメントフォルダに `Path of Building (PoE2)` があるか、アプリの一覧に Path of Building があるかを見る
-2. **無ければインストールする**: ダウンロードとインストールの前に、ユーザーに一度だけ確認する（何を、どこから入れるか）。
-   了承をもらったら、上の公式の配布元から `PathOfBuildingCommunity-PoE2-Setup.exe` を落として実行する。他のサイトからは落とさない
-3. **最初の一回だけ、ログインの許可をユーザーにしてもらう**: PoB2 で新しいビルドを開き、「Import/Export Build」→「Authorize with Path of Exile」を押す。
-   ブラウザに公式サイトのログイン画面が出るので、**ログインと許可はユーザーにしてもらう**（パスワードは入力しない。60秒以内に済ませる必要がある）。
-   一度許可すれば、次からは要らない
-4. **読み込む（毎回）**: 「Import/Export Build」→ 領域（realm）で PoE2 を選ぶ → キャラを選ぶ →「Passive Tree and Jewels」→ 確認で「Import」。
-   続けて保存（Ctrl+S。初回は「Save As」でキャラ名などの名前を付け、次からは同じファイルに上書き）
-5. **保存したファイルを直接読む**: 標準の保存先は `ドキュメント\Path of Building (PoE2)\Builds\<名前>.xml`
-   （ドキュメントが OneDrive の下にあることもある。ポータブル版なら PoB2 のフォルダの `Builds`）。
-   この `.xml` を `passive_view.py` にそのまま渡す。コードを書き写さないので、写し間違いが起きない
-
-##### それ以外の AI（画面を操作できない、またはチャットだけ）
-
-ユーザーにビルドコードを頼む。頼むときは次をそのまま伝える。
-
-> PoB2（https://pathofbuilding.community/ ）で、パッシブを取った後のキャラを読み込み直してください。
-> 「Import/Export Build」→ キャラを選ぶ →「Passive Tree and Jewels」→「Import」。
-> 続けて同じ画面の「Generate」→「Copy」で出た長い文字列を、ここに貼ってください。
-> 初めてのときは「Authorize with Path of Exile」で、公式サイトにログインして許可してください（最初の一回だけ）。
+> poe.ninja のキャラページを開き、データを更新してください（「Last fetched」がパッシブを取った後になるまで）。
+> 「Import Code for Path of Building」の欄の長い文字列をコピーして、ここに貼ってください。
 
 1. 貼られたコードを**1文字も変えずに**ファイル（例: `pob.txt`）に保存する。改行や空白は入っていても構わない
 2. `passive_view.py` にそのファイルをそのまま渡す。中身で見分けるので、指定は要らない
    - コードが欠けたり変わったりしていれば、読めないと言って止まる。そのときはコピーし直してもらう
-   - ファイルを読める AI なら、保存した `.xml` の場所を教えてもらって直接読んでもよい。こちらが確実
+   - このコードには日時が入らない。答えには、ユーザーが更新した時点のものだと書く
+- PoB2 のアプリ（https://pathofbuilding.community/ ）の「Import/Export Build」→「Generate」で出たコードや、保存した `.xml` も同じように読める
 
-##### どちらでも
+#### 以前の形のファイル
 
-- PoB2 のデータには取得日時が無い。答えには「PoB2 で読み込んだ時点」と書く。操作できる AI は自分が読み込んだ日時を、
-  それ以外はいつ読み込んだかをユーザーに確かめて書く
-- アイテムで付くパッシブ（PoB2 が「付与」と見なすもの）は、取得済みに入らないことがある
-
-#### 2-B. poe.ninja から
-
-キャラ情報の poe.ninja のキャラページを開き、必要なら更新する（`SKILL.md` の「今の状態の取得」）。
-そのページで次のコードを**そのまま**実行する。保存用の中身が、1行の文字列で返ってくる。
-
-```js
-const u = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.includes('/character?')).pop();
-const d = await fetch(u).then(r => r.json());
-const ids = [...d.passiveSelection, ...d.passiveSelectionSet1, ...d.passiveSelectionSet2];
-const ov = d.passiveSkillOverrides || {};
-JSON.stringify({class: d.class, level: d.level, updatedUtc: d.updatedUtc,
-  passiveSelection: d.passiveSelection, passiveSelectionSet1: d.passiveSelectionSet1, passiveSelectionSet2: d.passiveSelectionSet2,
-  passiveSkillOverrides: ov, passiveCounts: d.passiveCounts,
-  check: {count: ids.length, sum: ids.reduce((a, b) => a + b, 0),
-          overrides: Object.keys(ov).length, overrideSum: Object.keys(ov).reduce((a, b) => a + Number(b), 0)}})
-```
-
-- 返ってきた文字列を、**1文字も変えずに**ファイル（例: `char.json`）に保存する。並べ直したり、項目を選んだり、整形したりしない
-- アカウント名は入らない。ファイルは作業フォルダに置き、スキルの中には置かない
-- `check` は写し間違いを見つけるための数値。合わなければ passive_view.py が止まるので、もう一度ページで作って保存し直す
-- `u` が見つからない（エラーになる）ときは、ページを再読み込みしてからもう一度実行する
-- `updatedUtc` は poe.ninja がキャラを最後に取り直した日時。レベルと一緒に答えに書く
-- クリップボードを使う方法は、ページにフォーカスが無いと拒否されて使えない。ファイルのダウンロードは毎回許可が要るので使わない
-- `class` はアセンダンシー名（例: Acolyte of Chayula）。`passiveSkillOverrides` は、能力値ノードで選んだ能力値と、アセンダンシーの選択式ノード
-- passive_opt.py 用の `tree_build.json`（`class` と `passives`）もそのまま読める。ただし武器セットの区別と能力値の選択は出ない
+以前の手順で保存した poe.ninja の形（`passiveSelection` などが並んだもの）と、passive_opt.py 用の `tree_build.json` もそのまま読める。
+記録のフォルダ（下の `--history`）の古い記録とも比べられる。
 
 ### 3. 実行して読む
 
@@ -113,14 +80,14 @@ JSON.stringify({class: d.class, level: d.level, updatedUtc: d.updatedUtc,
 前回から変わった所が先頭に出る。2回目からは、まず変わった所だけを読めば足りる。
 
 ```
-python scripts/passive_view.py pob.txt --data tree_data --history tree_history                # PoB2 のコードから（.xml でもよい）
+python scripts/passive_view.py pob.txt --data tree_data --history tree_history                # ユーザーが貼った PoB コードから
 python scripts/passive_view.py char.json --data tree_data --history tree_history              # 前回からの変化、取得済みの一覧、6点以内の候補
 python scripts/passive_view.py char.json --data tree_data --history tree_history --only diff  # 前回からの変化だけ
 python scripts/passive_view.py char.json --data tree_data --only near --near 8 --find 毒      # 8点以内で「毒」を含む候補
 ```
 
 - 「前回からの変化」は、今と違う一番新しい記録と比べる。取ったノード、外したノード、能力値の選び直しを効果文つきで出す。
-  同じ状態で何度実行しても、記録は増えない。PoB2 と poe.ninja のどちらから取っても、同じ記録と比べられる
+  同じ状態で何度実行しても、記録は増えない。2-A と 2-B のどちらで取っても、同じ記録と比べられる
 - 前回の後に何を取ったかをユーザーが話していれば、その話と合っているかをここで確かめる
 - 記録のフォルダにはキャラの状態が入る。スキルの中には置かず、配らない
 - 出るもの: キーストーン、ノータブル、ジュエルソケット、アセンダンシー（武器セットI/II の分は印つき）、能力値ノードの内訳、
