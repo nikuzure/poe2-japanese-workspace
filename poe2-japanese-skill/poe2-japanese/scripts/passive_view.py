@@ -67,6 +67,8 @@ def tidy(text):
 def matches(rule, v):
     if rule == "#":
         return True
+    if rule.startswith("!"):
+        return v != float(rule[1:])
     if "|" in rule:
         lo, hi = rule.split("|")
         return (lo == "#" or v >= float(lo)) and (hi == "#" or v <= float(hi))
@@ -117,11 +119,13 @@ class Text:
                     elif kind == "add_one":
                         vals[k] += 1
 
-                def fill(m):
-                    i, fmt = int(m.group(1)), m.group(2) or ""
+                order = iter(range(len(vals) + 9))
+
+                def fill(m):  # {0} {1:+d} のほか、番号なしの {} {:+d} は前から順に使う
+                    i, fmt = (int(m.group(1)) if m.group(1) else next(order)), m.group(2) or ""
                     v = vals[i] if i < len(vals) else 0
                     return ("+" if "+" in fmt and v >= 0 else "") + number(v)
-                line = tidy(re.sub(r"\{(\d+)(?::([^}]*))?\}", fill, t["t"]))
+                line = tidy(re.sub(r"\{(\d*)(?::([^}]*))?\}", fill, t["t"])).replace("\n", " ")
                 used.update(ids)
                 break
             if line is None:
@@ -178,7 +182,7 @@ class Tree:
 
     def ja(self, name):
         j = self.names.get(name)
-        return f"{j}（{name}）" if j and j != name else name
+        return tidy(f"{j}（{name}）" if j and j != name else name)
 
     def kind(self, n):
         if n.get("isKeystone"):
@@ -287,13 +291,13 @@ def show_current(tree, text, ch):
         n = tree.view(i, ch["choices"].get(i))
         picked[tree.kind(n)].append((i, n))
     for kind, title in (("keystone", "キーストーン"), ("notable", "ノータブル"), ("jewel", "ジュエルソケット")):
-        print(f"\n## {title}（{len(picked[kind])}）")
+        print(f"\n## {title}（{len(picked[kind])}）" + ("　※入れたジュエルの効果はここに出ない。装備欄で見る" if kind == "jewel" else ""))
         for i, n in sorted(picked[kind], key=lambda x: (tag.get(x[0], ""), x[1]["name"])):
             print(node_line(tree, text, i, n, tag.get(i, "")))
         if not picked[kind]:
             print("- なし")
 
-    print(f"\n## アセンダンシー（{len(asc)}）")
+    print(f"\n## アセンダンシー（{sum(1 for i in asc if not tree.all[i].get('isAscendancyStart'))}）")
     for i in asc:
         n = tree.view(i, ch["choices"].get(i))
         if not n.get("isAscendancyStart"):
@@ -365,7 +369,7 @@ def show_near(tree, text, ch, depth, find, limit):
             attr = sum(1 for j in route[:-1] if ATTR_TEXT in {s["id"] for s in tree.all[j].get("stats", [])})
             extra = text.lines(on_way) + ([f"能力値ノード ×{attr}"] if attr else [])
             print(f"  途中で一緒に取れる: {'／'.join(extra) or 'なし'}")
-        print(f"  道順: {tree.ja(tree.view(origin)['name'])}[{origin}] の隣から → "
+        print(f"  道順: {tree.ja(tree.view(origin, ch['choices'].get(origin))['name'])}[{origin}] の隣から → "
               + " → ".join(f"{tree.ja(tree.view(j)['name'])}[{j}]" for j in route))
     if len(rows) > limit:
         print(f"\n…ほか {len(rows) - limit} 件（--limit を増やすか --find で絞る）")

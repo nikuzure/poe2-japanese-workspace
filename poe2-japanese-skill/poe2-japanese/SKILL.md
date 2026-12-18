@@ -25,7 +25,7 @@ Path of Exile 2 のビルド相談で使う。目的は3つ。
 | 名前の和訳・英訳、逆引き | `scripts/lookup.py`（下の「名前の引き方」） |
 | ゲームの仕様 | `mechanics.md`（目次）→ 話題に合う `mechanics/` のファイル |
 | ビルドの比較、DPS、ヒット・出血・失血・発火・毒の計算 | `guides/build_calc.md`、`scripts/calc_dps.py` |
-| パッシブの振り直し、次に取るパッシブ | `guides/passive_respec.md`、`scripts/passive_opt.py` |
+| 今のパッシブの把握、次に取るパッシブ、振り直し | `guides/passive_respec.md`。まず `scripts/passive_view.py` で取得済みと近くの候補を日本語の一覧にする。火力の比べ合いは `scripts/passive_opt.py` |
 | 装備の更新（どこを変えるか、店売り、品質・ルーン） | `guides/gear_upgrade.md`、`scripts/gear_compare.py`。トレードで探すときは `guides/shopping.md` も |
 | 価格、トレード検索、装備の売却、外部ツール | `guides/shopping.md` |
 | アイテムフィルター | `guides/item_filter.md` |
@@ -63,7 +63,7 @@ Path of Exile 2 のビルド相談で使う。目的は3つ。
 
 1. 会話の中に今の状態（スクショ、PoB コード、本人の説明）が十分にあれば、それを使う。取得はしない
 2. 無ければ、キャラ情報の poe.ninja のキャラページを Chrome の拡張機能で開き（下の「使うブラウザ」）、鉄則3のとおり更新してから読む。
-   パッシブの相談では、パッシブツリーのページも読む
+   パッシブの相談では、パッシブツリーのページも読む。ツリーは画像から読み取らず、`guides/passive_respec.md` のとおり `scripts/passive_view.py` の一覧にしてから読む
 3. URL が無い、ウェブが使えない、更新できないなどで取得できなければ、**試したことと取得できなかった理由**を伝え、
    必要なものだけ（パッシブの相談ならツリーのスクショとレベル）をユーザーに頼む。
    急ぎの目安として記録から答えてもよいが、仮の答えだと先に書く
