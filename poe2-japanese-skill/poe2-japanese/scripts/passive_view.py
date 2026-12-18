@@ -5,7 +5,8 @@
 - 候補: 取得済みの所から N 点以内で届くノータブル・キーストーン・ジュエルソケットと、その点数・道順・効果
 - ビルドの種類（アタック・呪文・ミニオンなど）を問わない。良し悪しの判断はしない（材料を出すだけ）
 
-例: python scripts/passive_view.py char.json --data tree_data
+例: python scripts/passive_view.py pob.txt --data tree_data      # PoB2 のビルドコードを保存したもの（.xml でもよい）
+    python scripts/passive_view.py char.json --data tree_data    # poe.ninja から保存したもの
     python scripts/passive_view.py char.json --data tree_data --near 8 --find 毒
     python scripts/passive_view.py char.json --data tree_data --only near
     python scripts/passive_view.py char.json --data tree_data --history tree_history --only diff   # 前回からの変化だけ
@@ -221,8 +222,98 @@ class Tree:
 
 # ---------- 入力 ----------
 
-def load_character(path):
-    raw = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+POB_ATTR = {"str": "Strength", "dex": "Dexterity", "int": "Intelligence"}
+
+
+def pob_xml(text):
+    """PoB2 のビルドコード（または保存した .xml の中身）を XML にする。"""
+    text = text.strip()
+    if text.startswith("<"):
+        return text
+    import base64
+    import zlib
+    code = re.sub(r"\s+", "", text).rstrip("/").split("/")[-1]  # pobb.in などの URL なら最後の部分
+    try:
+        raw = base64.b64decode(code.replace("-", "+").replace("_", "/") + "=" * (-len(code) % 4))
+        return zlib.decompress(raw).decode("utf-8")
+    except (ValueError, zlib.error) as e:
+        raise InputError("PoB2 のビルドコードとして読めません。途中で欠けたか、1文字でも変わると読めなくなります。"
+                         f"PoB2 でコピーし直してください（{e.__class__.__name__}）")
+
+
+def load_pob(text, tree_data):
+    """PoB2 のビルドを、poe.ninja の形と同じ中身にする。"""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(pob_xml(text))
+    except ET.ParseError as e:
+        raise InputError(f"PoB2 のビルドの中身（XML）が読めません: {e}")
+    build, tree_el = root.find("Build"), root.find("Tree")
+    specs = tree_el.findall("Spec") if tree_el is not None else []
+    if build is None or not specs:
+        raise InputError("PoB2 のビルドに、キャラかパッシブツリーが入っていません")
+    try:
+        spec = specs[int(tree_el.get("activeSpec", "1")) - 1]
+    except (ValueError, IndexError):
+        spec = specs[0]
+    asc = build.get("ascendClassName") or ""
+    cls = asc if asc and asc != "None" else build.get("className")
+    if not cls:
+        raise InputError("PoB2 のビルドにクラスが入っていません")
+    nodes = [i for i in re.findall(r"\d+", spec.get("nodes", ""))]
+    sets = {n: [] for n in ("1", "2")}
+    for el in spec:
+        m = re.fullmatch(r"WeaponSet(\d)", el.tag)
+        if m and m.group(1) in sets:
+            sets[m.group(1)] += re.findall(r"\d+", el.get("nodes", ""))
+    in_set = set(sets["1"]) | set(sets["2"])
+    # 能力値ノードの選択と、選択式ノード（アセンダンシーなど）の選択
+    attrs = tree_data.get("attributeChoices", {}).values()
+    def attr_id(name):
+        found = [a["id"] for a in attrs if a.get("name") == name]
+        generic = [i for i in found if i.startswith("generic_attribute_")]
+        return (generic or found or [None])[0]
+    skill_to_variant = {}
+    for i, n in tree_data.get("nodes", {}).items():
+        for v in n.get("variants") or []:
+            if v.get("skill") is not None:
+                skill_to_variant[(i, str(v["skill"]))] = v["id"]
+    choices, unknown = {}, []
+    for ov in spec.iter("Overrides"):
+        for el in ov:
+            if el.tag == "AttributeOverride":
+                for key, name in POB_ATTR.items():
+                    for i in re.findall(r"\d+", el.get(key + "Nodes", "")):
+                        choices[i] = attr_id(name)
+                for other in el.findall("other"):
+                    choices[other.get("id")] = attr_id(other.get("dn"))
+            elif el.tag == "VariantOverride":
+                i, eff = el.get("nodeId"), el.get("effectId")
+                choices[i] = skill_to_variant.get((i, eff))
+    for i, v in list(choices.items()):
+        if v is None:
+            unknown.append(i)
+            del choices[i]
+    if unknown:
+        print(f"注意: PoB2 の選択のうち、ツリーのデータで見つからないもの（ノード {', '.join(unknown)}）は選択なしで出します")
+    return {
+        "class": cls, "level": int(build.get("level")) if (build.get("level") or "").isdigit() else None,
+        "updatedUtc": None, "source": "PoB2",
+        "passiveSelection": [int(i) for i in nodes if i not in in_set],
+        "passiveSelectionSet1": [int(i) for i in sets["1"]],
+        "passiveSelectionSet2": [int(i) for i in sets["2"]],
+        "passiveSkillOverrides": choices,
+    }
+
+
+def load_character(path, tree_data=None):
+    text = Path(path).read_text(encoding="utf-8-sig")
+    if text.lstrip().startswith("{"):
+        raw = json.loads(text)
+    else:
+        if tree_data is None:
+            raise InputError(f"{path} は JSON ではありません")
+        raw = load_pob(text, tree_data)
     if "class" not in raw:
         raise InputError("class を書いてください（アセンダンシー名でも基本クラス名でもよい）")
     ids = lambda k: [str(i) for i in raw.get(k) or []]
@@ -233,7 +324,7 @@ def load_character(path):
         "class": raw["class"], "level": raw.get("level"), "updated": raw.get("updatedUtc"),
         "main": main, "set1": ids("passiveSelectionSet1"), "set2": ids("passiveSelectionSet2"),
         "choices": {str(k): v for k, v in (raw.get("passiveSkillOverrides") or {}).items()},
-        "counts": raw.get("passiveCounts"),
+        "counts": raw.get("passiveCounts"), "source": raw.get("source") or "poe.ninja", "raw": raw,
     }
     check = raw.get("check")
     if check:  # ページで作った検査用の数値と合うか。合わなければ保存の途中で中身が変わっている
@@ -273,8 +364,8 @@ def history(path, ch, folder):
         import datetime
         stamp = re.sub(r"[^0-9]", "", ch["updated"] or "")[:14] or datetime.datetime.now().strftime("%Y%m%d%H%M%S")
         name = f"{stamp}_lv{ch['level'] or 0}.json"
-        if not (folder / name).exists():
-            (folder / name).write_text(Path(path).read_text(encoding="utf-8-sig"), encoding="utf-8")
+        if not (folder / name).exists():  # PoB2 のコードも JSON にして残す（次回から読み比べられるように）
+            (folder / name).write_text(json.dumps(ch["raw"], ensure_ascii=False), encoding="utf-8")
     return prev
 
 
@@ -347,7 +438,7 @@ def show_current(tree, text, ch):
     print("# 今のパッシブツリー")
     cls = tree.ja_asc.get(tree.asc, tree.asc) if tree.asc else tree.ja_class.get(tree.base, tree.base)
     print(f"クラス: {cls}" + (f"（{tree.ja_class.get(tree.base, tree.base)}）" if tree.asc else "")
-          + (f" / レベル {ch['level']}" if ch["level"] else ""))
+          + (f" / レベル {ch['level']}" if ch["level"] else "") + f" / 取得元 {ch['source']}")
     n_main = len((sets["main"] & tree.main) - {tree.start})
     print(f"点数: 本体 {n_main} / 武器セットI {len(sets['set1'])} / 武器セットII {len(sets['set2'])}"
           f" / アセンダンシー {sum(1 for i in asc if not tree.all[i].get('isAscendancyStart'))}")
@@ -463,7 +554,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("character", help="キャラのパッシブ（poe.ninja の形か tree_build.json の形）")
+    ap.add_argument("character", help="キャラのパッシブ（PoB2 のビルドコードか .xml、poe.ninja の形、tree_build.json の形）")
     ap.add_argument("--data", nargs="+", required=True, help="poe.ninja から保存したデータのフォルダかファイル")
     ap.add_argument("--near", type=int, default=6, help="候補を探す点数（既定 6）")
     ap.add_argument("--find", help="候補をこの言葉で絞る。日本語名・英語名・効果文・効果IDのどれかに含むもの（空白区切りで AND）")
@@ -475,7 +566,7 @@ def main():
         ap.error("--only diff には --history が要ります")
     try:
         tree_data, names, ja, en = load_data(args.data)
-        ch = load_character(args.character)
+        ch = load_character(args.character, tree_data)
         tree = Tree(tree_data, names, ch["class"])
         prev = history(args.character, ch, args.history) if args.history else None
     except (InputError, OSError, json.JSONDecodeError, KeyError) as e:
