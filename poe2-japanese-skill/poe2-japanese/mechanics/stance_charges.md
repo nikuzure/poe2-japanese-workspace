@@ -108,7 +108,7 @@
   - 旧仕様（2秒で喪失開始、0.1秒ごとに1＝毎秒10）のページも残っているので、古い記事の数値を使わない https://www.poe2wiki.net/index.php?title=Rage&oldid=47028 。
 - ヒットによる憤怒獲得は0.5秒に1回まで（共有クールダウン）。近接ヒット時獲得などの修正値は合算されてからこの制限を受ける https://www.poe2wiki.net/index.php?title=Rage&curid=917&oldid=108385 https://mobalytics.gg/poe-2/guides/rage 。
 - 「憤怒の効果 increased」系は憤怒バフ全体（固有の 1% more と「憤怒ごとに◯◯も付与」系の両方）に掛かる。例として Lv20 Berserk（バーサーク）の憤怒効果 59% 増加で、憤怒30が実効 47% more 相当になる計算が示されている https://mobalytics.gg/poe-2/guides/rage 。⚠59%は二次ガイドの数値。
-- 最大数はパッシブ等で増える。例: アンガーマネジメント（Anger Management）最大 +15（代わりに喪失開始が200%速い）、戦闘トランス状態（Battle Trance）最大 +8。プライマルハンガー（Primal Hunger、キーストーン）は最大憤怒 100% more、直近に憤怒を4消費するごとに毎秒1自動回復する代わりに、憤怒の固有効果がなくなる。
+- 最大数はパッシブ等で増える。例: アンガーマネジメント（Anger Management）最大 +15（代わりに喪失開始が200%速い。Oracle の目に見えぬ道を取ったときだけ出る隠しノータブルで、通常のツリーには無い）、戦闘トランス状態（Battle Trance）最大 +8。プライマルハンガー（Primal Hunger、キーストーン）は最大憤怒 100% more、直近に憤怒を4消費するごとに毎秒1自動回復する代わりに、憤怒の固有効果がなくなる。
 - 憤怒はコストとしても消費される。例: Rampage（ランページ）は1.0で毎秒4憤怒消費（旧5）。ブラッドレイジ（Blood Rage、1.0新規）は現在の憤怒を全消費し、消費1ごとにフレンジーチャージ獲得の超過確率（Surpassing Chance）5% を得る https://conquestcapped.com/guides/path-of-exile-2/charges/ 。
 - 勇猛・ダークネスとは排他（§7.2）。
 - サポートの憤怒 I〜III（Rage I〜III）の効果は対訳表の要約を見る（⚠数値はゲーム内では未確認）。

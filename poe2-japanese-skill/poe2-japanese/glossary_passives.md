@@ -17,6 +17,13 @@
 `glossary_passives_switchable.md` にある（Battle-hardened は Duelist には
 Untouchable＝不可侵として表示され、効果も違う）。
 
+Oracle（ドルイドのアセンダンシー）の目に見えぬ道（The Unseen Path）を
+取ったときだけツリーに出る隠しノータブルが42件ある（Scent of Blood、
+Anger Management、Deadly Thorns など。PoE2DB の Requires 表示で確認、
+2026-12-18）。通常のツリーには無いので、Oracle 以外のビルドに案内しない。
+該当行は効果欄末尾に「※取得条件」の注記があるので、ノータブルを案内する
+前に行末を確認すること（一覧は `grep -n '※取得条件' glossary_passives_notables_*.md`）。
+
 同名の英語名が複数行あるものは別ノードなので、効果文で区別すること。
 Devastation と Strike True はどちらも同名ノータブルが2件ずつあり、
 Careful Planning と Living Death は通常ノータブルと切替式表示名の両方に
